@@ -41,6 +41,11 @@ summary{font-weight:700;cursor:pointer}
 details p{margin:10px 0 0}
 .sticky{position:sticky;bottom:0;background:#0F2A44;padding:12px 16px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;z-index:10}
 .sticky .cta{font-size:17px;padding:12px 22px}
+.hero-vis{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;align-items:center}
+.hero-vis img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:22px;display:block;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.hero-vis .price{margin-top:16px;width:100%;position:relative;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.hero-vis .big{font-size:72px}
+.pic{width:100%;height:auto;display:block;border-radius:18px;object-fit:cover}
 .up{position:fixed;inset:0;background:rgba(15,42,68,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
 .up.on{display:flex}
 .up-box{background:#fff;border-radius:22px;max-width:460px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:24px 22px;display:flex;flex-direction:column;gap:14px;text-align:center;position:relative}
@@ -50,14 +55,14 @@ details p{margin:10px 0 0}
 .up-yes{width:100%;flex-direction:column;gap:2px;font-size:18px}
 .up-yes small{font-weight:600;font-size:14px;opacity:.9}
 .up-no{color:#0F2A44;font-weight:700;font-size:16px;padding:12px;text-decoration:underline}
-@media (max-width:600px){.big{font-size:68px}section{padding:48px 18px}}
+@media (max-width:600px){.big{font-size:68px}section{padding:48px 18px}.hero-vis .big{font-size:60px}.hero-vis .price{margin-top:14px;width:100%}}
 </style>
 </head>
 <body>
 
 <section class="navy" style="padding-top:56px;padding-bottom:72px">
 <div class="wrap row" style="gap:40px;align-items:center">
-<div style="flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:20px">
 <div style="align-self:flex-start;background:#1C4466;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600">Kursus online, belajar dari rumah</div>
 <h1 style="font-size:clamp(32px,5vw,46px)">Buat sabun komersial sendiri dari rumah. Guna sendiri, jual, jana pendapatan.</h1>
 <p class="muted" style="margin:0;font-size:19px">10 modul lengkap, dari asas bisnes sampai 5 produk siap jual. Video step by step, kiraan jelas, nota PDF untuk rujukan.</p>
@@ -66,13 +71,16 @@ details p{margin:10px 0 0}
 <span class="muted" style="font-size:15px">Bayar &amp; terus dapat modul</span>
 </div>
 </div>
-<div class="price" style="flex:1 1 300px;min-width:0">
+<div class="hero-vis">
+<img src="img/sabun-hero.webp" alt="Wanita bertudung dan berapron membancuh sabun cecair di ruang kerja rumah, dengan alat sukatan dan botol sabun cecair berwarna-warni" width="1600" height="900" fetchpriority="high">
+<div class="price">
 <div style="font-weight:800;font-size:18px">Harga khas</div>
 <div class="old">RM399</div>
 <div class="big">RM99</div>
 <div style="font-weight:800;font-size:20px">sahaja</div>
 <div class="save">Jimat RM300</div>
 <div class="hand" style="font-size:28px;margin-top:8px">Belajar dari rumah. Hasil untuk masa depan.</div>
+</div>
 </div>
 </div>
 </section>
@@ -93,6 +101,7 @@ details p{margin:10px 0 0}
 <section class="white">
 <div class="wrap" style="display:flex;flex-direction:column;gap:28px">
 <div><div class="hand" style="font-size:30px;color:#0E5E73">Apa yang anda belajar</div><h2>10 modul, dari asas sampai produk siap</h2></div>
+<img class="pic" src="img/proses-sabun.webp" alt="Tangan bersarung tangan menuang sabun cecair dari bekas sukatan ke dalam bekas bancuhan sambil mengacau dengan spatula" width="1600" height="900" loading="lazy" style="aspect-ratio:16/9;max-width:760px;margin:0 auto">
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
 <div class="mod" style="background:#EAF4FB"><span class="tag" style="color:#1D5FA8">Modul 1</span><b>Asas Bisnes Sabun</b><span>Faham produk yang laku dan asas bisnes sabun.</span></div>
 <div class="mod" style="background:#EDF6EC"><span class="tag" style="color:#2E7D32">Modul 2</span><b>Peralatan &amp; Setup Kerja</b><span>Setup yang selamat dan praktikal dari rumah.</span></div>
@@ -101,6 +110,7 @@ details p{margin:10px 0 0}
 </div>
 <div class="mod" style="background:#FCEEF3;padding:28px;gap:16px">
 <div><span class="tag" style="color:#A3194B">Modul 6 hingga 10</span><br><b style="font-size:24px">5 produk siap untuk guna &amp; jual</b></div>
+<img class="pic" src="img/produk-sabun-cecair.webp" alt="Lima botol sabun cecair berwarna tanpa label: sabun dobi, pencuci pinggan, foam handwash, shampoo dan pencuci lantai" width="1600" height="900" loading="lazy" style="aspect-ratio:16/9;max-width:760px;margin:0 auto">
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
 <div class="box" style="text-align:center;font-weight:700;border:0">Sabun Dobi</div>
 <div class="box" style="text-align:center;font-weight:700;border:0">Sabun Cuci Pinggan</div>
