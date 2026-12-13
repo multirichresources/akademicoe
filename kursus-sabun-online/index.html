@@ -57,6 +57,26 @@ details p{margin:10px 0 0}
 .up-no{color:#0F2A44;font-weight:700;font-size:16px;padding:12px;text-decoration:underline}
 @media (max-width:600px){.big{font-size:68px}section{padding:48px 18px}.hero-vis .big{font-size:60px}.hero-vis .price{margin-top:14px;width:100%}}
 </style>
+<!-- ===== Meta Pixel: KONFIGURASI =====
+     Isi Pixel ID (nombor sahaja, dari Meta Events Manager). Pixel ID bukan rahsia.
+     Selagi nilai ini kosong, Pixel TIDAK dimuatkan dan tiada event dihantar. -->
+<script>window.META_PIXEL_ID = '';</script>
+<script>
+(function(){
+  var id = String(window.META_PIXEL_ID || '').trim();
+  if (!/^\d{6,20}$/.test(id)) return;            /* tiada ID sah: jangan muat Pixel */
+  if (window.__sabunPixelInit) return;            /* elak init berganda */
+  window.__sabunPixelInit = true;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', id);
+  fbq('track', 'PageView');
+  fbq('track', 'ViewContent', {content_name:'Kursus Pemprosesan Sabun Komersial Online', content_ids:['sabun-online-rm99'], content_type:'product', value:99, currency:'MYR'});
+})();
+</script>
 </head>
 <body>
 
@@ -213,8 +233,8 @@ details p{margin:10px 0 0}
 <li>✓ Sesuai untuk portfolio, resume atau tunjuk pada pelanggan</li>
 <li>✓ Tambah <b>RM30 je</b> dari harga kursus</li>
 </ul>
-<a class="cta up-yes" href="https://pay.chip-in.asia/sabunsijil">Ya, nak kursus + sijil — RM129<small>Kursus penuh + Sijil Penyertaan Digital</small></a>
-<a class="up-no" href="https://pay.chip-in.asia/sabunonline">Tak apa, kursus je — RM99</a>
+<a class="cta up-yes" href="https://pay.chip-in.asia/sabunsijil" data-checkout="sabun-sijil-rm129" data-value="129" data-name="Kursus Sabun Komersial Online + Sijil Digital">Ya, nak kursus + sijil — RM129<small>Kursus penuh + Sijil Penyertaan Digital</small></a>
+<a class="up-no" href="https://pay.chip-in.asia/sabunonline" data-checkout="sabun-online-rm99" data-value="99" data-name="Kursus Sabun Komersial Online">Tak apa, kursus je — RM99</a>
 </div>
 </div>
 
@@ -226,6 +246,17 @@ function close(){up.classList.remove('on');document.body.style.overflow='';if(la
 document.querySelectorAll('a[data-buy]').forEach(function(a){a.addEventListener('click',open);});
 up.addEventListener('click',function(e){if(e.target===up||e.target.hasAttribute('data-close'))close();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&up.classList.contains('on'))close();});
+/* Meta Pixel: InitiateCheckout hanya bila pengguna pilih pakej dan pergi ke CHIP.
+   Purchase TIDAK dihantar dari halaman ini (perlu pengesahan bayaran dari CHIP). */
+document.querySelectorAll('a[data-checkout]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    if(typeof window.fbq!=='function'||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+    e.preventDefault();
+    var url=a.href,done=false,go=function(){if(!done){done=true;location.href=url;}};
+    try{fbq('track','InitiateCheckout',{content_ids:[a.dataset.checkout],content_name:a.dataset.name,content_type:'product',num_items:1,value:Number(a.dataset.value),currency:'MYR'});}catch(err){}
+    setTimeout(go,300);
+  });
+});
 })();
 </script>
 </body>
