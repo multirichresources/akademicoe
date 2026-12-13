@@ -72,7 +72,7 @@ details p{margin:10px 0 0}
 </style>
 <!-- Meta Pixel: konfigurasi Pixel ID dalam meta-pixel.js -->
 <script src="meta-pixel.js"></script>
-<script>if(window.sabunPixel){sabunPixel.clearCheckout();sabunPixel.viewContent();}</script>
+<script>window.sabunPixel&&sabunPixel.viewContent();</script>
 </head>
 <body>
 
@@ -245,7 +245,7 @@ details p{margin:10px 0 0}
 <p class="up-err" id="up-err" role="alert"></p>
 <button type="submit" class="cta up-go" id="up-go">Teruskan ke Pembayaran</button>
 <button type="button" class="up-back" id="up-back">← Tukar pakej</button>
-<p class="up-note">Pembayaran selamat melalui CHIP (FPX, kad, e-wallet).</p>
+<p class="up-note">Pembayaran selamat melalui CHIP (FPX, kad, e-wallet). Dengan meneruskan, anda bersetuju maklumat anda diproses untuk pembayaran dan pengukuran iklan seperti dalam <a href="privasi.html" target="_blank" rel="noopener">Notis Privasi</a>.</p>
 </form>
 </div>
 </div>
@@ -258,16 +258,17 @@ function close(){up.classList.remove('on');document.body.style.overflow='';if(la
 document.querySelectorAll('a[data-buy]').forEach(function(a){a.addEventListener('click',open);});
 up.addEventListener('click',function(e){if(e.target===up||e.target.hasAttribute('data-close'))close();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&up.classList.contains('on'))close();});
-/* Langkah 2: borang maklumat, kemudian checkout melalui server (/api/checkout).
-   Jika server tidak dapat dihubungi, guna payment link CHIP asal sebagai sandaran. */
+/* Langkah 2: borang maklumat, kemudian checkout melalui server (/api/checkout). */
 var form=document.getElementById('up-form'),err=document.getElementById('up-err'),go=document.getElementById('up-go'),pick=null;
-var MSG={bad_name:'Sila isi nama penuh.',bad_email:'Sila isi email yang sah.',bad_phone:'No. telefon tidak sah. Contoh: 012-345 6789.'};
+var MSG={bad_name:'Sila isi nama penuh.',bad_email:'Sila isi email yang sah.',bad_phone:'No. telefon tidak sah. Contoh: 012-345 6789.',
+  retry:'Ada gangguan sambungan. Tiada bayaran dibuat. Sila tekan butang di bawah untuk cuba semula.'};
 function cookie(n){var m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):'';}
 function fbc(){var c=cookie('_fbc');if(c)return c;var id=new URLSearchParams(location.search).get('fbclid');return id?'fb.1.'+Date.now()+'.'+id:'';}
+function reset(label){go.disabled=false;go.textContent=label||'Teruskan ke Pembayaran';}
 document.querySelectorAll('a[data-checkout]').forEach(function(a){
   a.addEventListener('click',function(e){
     if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
-    e.preventDefault();pick=a;err.textContent='';
+    e.preventDefault();pick=a;err.textContent='';reset();
     document.getElementById('up-pkg').textContent=a.dataset.name+' — RM'+a.dataset.value;
     document.getElementById('up-name-hint').style.display=a.dataset.value==='129'?'':'none';
     up.classList.add('form');form.elements.name.focus();
@@ -275,32 +276,34 @@ document.querySelectorAll('a[data-checkout]').forEach(function(a){
 });
 document.getElementById('up-back').addEventListener('click',function(){up.classList.remove('form');err.textContent='';});
 var _close=close;close=function(){_close();up.classList.remove('form');};
-function fallback(){
-  if(window.sabunPixel)sabunPixel.startCheckout(pick.dataset.checkout,Number(pick.dataset.value),pick.dataset.name,true);
-  setTimeout(function(){location.href=pick.href;},typeof window.fbq==='function'?300:0);
+function goPay(url){
+  if(window.sabunPixel)sabunPixel.initiateCheckout(pick.dataset.checkout,Number(pick.dataset.value),pick.dataset.name);
+  setTimeout(function(){location.href=url;},typeof window.fbq==='function'?300:0);
 }
+/* Sandaran ke payment link HANYA bila pasti tiada purchase dicipta oleh server
+   (server belum dikonfigurasi, atau CHIP menolak permintaan). Jualan melalui
+   sandaran tidak direkod sebagai Purchase dalam Meta. */
+var SAFE_FALLBACK={not_configured:1,chip_rejected:1};
 form.addEventListener('submit',function(e){
-  e.preventDefault();if(!pick)return;
+  e.preventDefault();if(!pick||go.disabled)return;
   var f=form.elements,name=f.name.value.trim(),email=f.email.value.trim(),phone=f.phone.value.trim();
   if(name.length<3){err.textContent=MSG.bad_name;f.name.focus();return;}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err.textContent=MSG.bad_email;f.email.focus();return;}
   err.textContent='';go.disabled=true;go.textContent='Sedang ke pembayaran…';
   var api=window.SABUN_CHECKOUT_API;
-  if(!api){fallback();return;}
-  var ctrl=window.AbortController?new AbortController():null,timer=setTimeout(function(){if(ctrl)ctrl.abort();},12000);
+  if(!api){goPay(pick.href);return;}
+  var ctrl=window.AbortController?new AbortController():null,timer=setTimeout(function(){if(ctrl)ctrl.abort();},15000);
   fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl?ctrl.signal:undefined,
     body:JSON.stringify({pkg:pick.dataset.checkout,name:name,email:email,phone:phone,fbp:cookie('_fbp'),fbc:fbc()})})
-  .then(function(r){return r.json().then(function(d){return {s:r.status,d:d};});})
+  .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {s:r.status,d:d||{}};});})
   .then(function(x){
     clearTimeout(timer);
-    if(x.s===200&&x.d.checkout_url){
-      if(window.sabunPixel)sabunPixel.startCheckout(pick.dataset.checkout,Number(pick.dataset.value),pick.dataset.name,false);
-      setTimeout(function(){location.href=x.d.checkout_url;},typeof window.fbq==='function'?300:0);
-    }else if(x.s===400&&MSG[x.d.error]){
-      err.textContent=MSG[x.d.error];go.disabled=false;go.textContent='Teruskan ke Pembayaran';
-    }else{fallback();}
+    if(x.s===200&&x.d.checkout_url){goPay(x.d.checkout_url);}
+    else if(x.s===400&&MSG[x.d.error]){err.textContent=MSG[x.d.error];reset();}
+    else if(SAFE_FALLBACK[x.d.error]){goPay(pick.href);}
+    else{err.textContent=MSG.retry;reset('Cuba Semula');}
   })
-  .catch(function(){clearTimeout(timer);fallback();});
+  .catch(function(){clearTimeout(timer);err.textContent=MSG.retry;reset('Cuba Semula');});
 });
 })();
 </script>

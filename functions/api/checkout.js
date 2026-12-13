@@ -66,18 +66,30 @@ export async function onRequestPost({ request, env }) {
       headers: { Authorization: 'Bearer ' + env.CHIP_SECRET_KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     });
-  let r = await create();
-  if (r.status === 400) {
-    // Jika CHIP tolak (cth. URL callback terlalu panjang), cuba lagi dengan token minimum.
-    console.log('chip_400_retry', (await r.text()).slice(0, 300));
-    payload.success_callback = self + '/api/chip-callback?t=' + b64urlEncode({ p: body.pkg, i: ip, u: ua.slice(0, 100) });
+  let r;
+  try {
     r = await create();
+    if (r.status === 400) {
+      // Jika CHIP tolak (cth. URL callback terlalu panjang), cuba lagi dengan token minimum.
+      console.log('chip_400_retry', (await r.text()).slice(0, 300));
+      payload.success_callback = self + '/api/chip-callback?t=' + b64urlEncode({ p: body.pkg, i: ip, u: ua.slice(0, 100) });
+      r = await create();
+    }
+  } catch (e) {
+    // Status tidak diketahui (rangkaian/timeout). Jangan benarkan sandaran payment link.
+    console.log('chip_unknown', String(e));
+    return json({ error: 'chip_unknown' }, 504, cors);
+  }
+  if (r.status >= 400 && r.status < 500) {
+    // CHIP menolak permintaan: pasti tiada purchase dicipta. Sandaran payment link dibenarkan.
+    console.log('chip_rejected', r.status, (await r.text()).slice(0, 500));
+    return json({ error: 'chip_rejected' }, 502, cors);
   }
   if (!r.ok) {
-    console.log('chip_create_failed', r.status, (await r.text()).slice(0, 500));
-    return json({ error: 'chip_failed' }, 502, cors);
+    console.log('chip_unknown', r.status, (await r.text()).slice(0, 500));
+    return json({ error: 'chip_unknown' }, 504, cors);
   }
   const purchase = await r.json();
-  if (!purchase.checkout_url) return json({ error: 'chip_no_url' }, 502, cors);
+  if (!purchase.checkout_url) return json({ error: 'chip_unknown' }, 504, cors);
   return json({ checkout_url: purchase.checkout_url }, 200, cors);
 }
