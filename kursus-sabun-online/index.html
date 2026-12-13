@@ -41,6 +41,15 @@ summary{font-weight:700;cursor:pointer}
 details p{margin:10px 0 0}
 .sticky{position:sticky;bottom:0;background:#0F2A44;padding:12px 16px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;z-index:10}
 .sticky .cta{font-size:17px;padding:12px 22px}
+.up{position:fixed;inset:0;background:rgba(15,42,68,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.up.on{display:flex}
+.up-box{background:#fff;border-radius:22px;max-width:460px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:24px 22px;display:flex;flex-direction:column;gap:14px;text-align:center;position:relative}
+.up-box img{width:100%;height:auto;border-radius:12px;border:1px solid #D9E7EE}
+.up-x{position:absolute;top:8px;right:10px;background:none;border:0;font-size:28px;line-height:1;color:#5A6B7B;cursor:pointer;padding:6px}
+.up-list{text-align:left;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:16px}
+.up-yes{width:100%;flex-direction:column;gap:2px;font-size:18px}
+.up-yes small{font-weight:600;font-size:14px;opacity:.9}
+.up-no{color:#0F2A44;font-weight:700;font-size:16px;padding:12px;text-decoration:underline}
 @media (max-width:600px){.big{font-size:68px}section{padding:48px 18px}}
 </style>
 </head>
@@ -53,7 +62,7 @@ details p{margin:10px 0 0}
 <h1 style="font-size:clamp(32px,5vw,46px)">Buat sabun komersial sendiri dari rumah. Guna sendiri, jual, jana pendapatan.</h1>
 <p class="muted" style="margin:0;font-size:19px">10 modul lengkap, dari asas bisnes sampai 5 produk siap jual. Video step by step, kiraan jelas, nota PDF untuk rujukan.</p>
 <div class="row" style="gap:16px;align-items:center">
-<a class="cta" href="https://wa.me/60103115982?text=KursusSabunOnline" target="_blank" rel="noopener">Beli Sekarang — RM99</a>
+<a class="cta" href="https://pay.chip-in.asia/sabunonline" data-buy>Beli Sekarang — RM99</a>
 <span class="muted" style="font-size:15px">Bayar &amp; terus dapat modul</span>
 </div>
 </div>
@@ -152,8 +161,8 @@ details p{margin:10px 0 0}
 <div class="big" style="font-size:72px">RM99</div>
 <div style="font-weight:800">sahaja, jimat RM300</div>
 </div>
-<a class="cta" href="https://wa.me/60103115982?text=KursusSabunOnline" target="_blank" rel="noopener">Saya Nak Beli Sekarang</a>
-<div class="muted" style="font-size:15px">Tekan butang, WhatsApp, bayar, terus dapat modul</div>
+<a class="cta" href="https://pay.chip-in.asia/sabunonline" data-buy>Saya Nak Beli Sekarang</a>
+<div class="muted" style="font-size:15px">Tekan butang, bayar online (FPX, kad, e-wallet), terus dapat modul</div>
 </div>
 </section>
 
@@ -165,7 +174,8 @@ details p{margin:10px 0 0}
 <details><summary>Bila boleh mula belajar?</summary><p>Terus selepas bayaran, modul dihantar serta-merta.</p></details>
 <details><summary>Boleh ulang tonton video?</summary><p>Boleh, bila-bila masa ikut masa anda sendiri.</p></details>
 <details><summary>Apa yang saya dapat lepas bayar?</summary><p>Pautan 10 modul video + modul bonus, nota pembelajaran PDF, senarai pembekal bahan mentah dan eBook Checklist Sabun Siap Jual.</p></details>
-<details><summary>Macam mana nak beli?</summary><p>Tekan butang WhatsApp, buat bayaran RM99, dan modul terus dihantar kepada anda.</p></details>
+<details><summary>Macam mana nak beli?</summary><p>Tekan butang Beli Sekarang dan bayar online melalui FPX, kad atau e-wallet. Selepas bayaran berjaya, anda terus dibawa ke halaman akses semua modul, nota dan bonus.</p></details>
+<details><summary>Ada sijil ke?</summary><p>Ada. Anda boleh tambah Sijil Penyertaan Digital dengan nama penuh anda semasa membeli, RM129 untuk kursus + sijil.</p></details>
 </div>
 </section>
 
@@ -173,14 +183,40 @@ details p{margin:10px 0 0}
 <div style="max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center">
 <div class="hand" style="font-size:40px;color:#0E5E73">Mulakan sekarang. Jangan tunggu lagi!</div>
 <p style="margin:0;font-size:19px">Setiap bulan tangguh, setiap bulan duit keluar beli sabun. Hari ni anda boleh mula belajar buat sendiri.</p>
-<a class="cta" href="https://wa.me/60103115982?text=KursusSabunOnline" target="_blank" rel="noopener">Beli Sekarang — WhatsApp 010-311 5982</a>
+<a class="cta" href="https://pay.chip-in.asia/sabunonline" data-buy>Beli Sekarang — RM99</a>
 </div>
 </section>
 
 <div class="sticky">
 <span style="color:#fff;font-weight:700"><s style="color:#9FB3C8">RM399</s> RM99 sahaja</span>
-<a class="cta" href="https://wa.me/60103115982?text=KursusSabunOnline" target="_blank" rel="noopener">Beli Sekarang</a>
+<a class="cta" href="https://pay.chip-in.asia/sabunonline" data-buy>Beli Sekarang</a>
 </div>
 
+<div class="up" id="upsell" role="dialog" aria-modal="true" aria-labelledby="up-t">
+<div class="up-box">
+<button class="up-x" type="button" aria-label="Tutup" data-close>&times;</button>
+<div class="hand" style="font-size:28px;color:#0E5E73">Tunggu kejap!</div>
+<h3 id="up-t" style="font-size:24px">Nak tambah Sijil Penyertaan Digital?</h3>
+<img src="img/sijil-digital.jpg" alt="Contoh Sijil Penyertaan Kursus Pemprosesan Sabun Komersial Online" width="960" height="640" loading="lazy">
+<ul class="up-list">
+<li>✓ Sijil dengan nama penuh anda</li>
+<li>✓ Sesuai untuk portfolio, resume atau tunjuk pada pelanggan</li>
+<li>✓ Tambah <b>RM30 je</b> dari harga kursus</li>
+</ul>
+<a class="cta up-yes" href="https://pay.chip-in.asia/sabunsijil">Ya, nak kursus + sijil — RM129<small>Kursus penuh + Sijil Penyertaan Digital</small></a>
+<a class="up-no" href="https://pay.chip-in.asia/sabunonline">Tak apa, kursus je — RM99</a>
+</div>
+</div>
+
+<script>
+(function(){
+var up=document.getElementById('upsell'),last;
+function open(e){e.preventDefault();last=this;up.classList.add('on');document.body.style.overflow='hidden';up.querySelector('.up-yes').focus();}
+function close(){up.classList.remove('on');document.body.style.overflow='';if(last)last.focus();}
+document.querySelectorAll('a[data-buy]').forEach(function(a){a.addEventListener('click',open);});
+up.addEventListener('click',function(e){if(e.target===up||e.target.hasAttribute('data-close'))close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&up.classList.contains('on'))close();});
+})();
+</script>
 </body>
 </html>
