@@ -7,6 +7,8 @@ import {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+const isPreview = (request) => /^[a-z0-9-]+\.akademicoe\.pages\.dev$/.test(new URL(request.url).hostname);
+
 export async function onRequestOptions({ request }) {
   return new Response(null, { status: 204, headers: corsHeaders(request) });
 }
@@ -14,7 +16,8 @@ export async function onRequestOptions({ request }) {
 export async function onRequestPost({ request, env }) {
   const cors = corsHeaders(request);
   if (!env.CHIP_SECRET_KEY || !env.CHIP_BRAND_ID) {
-    return json({ error: 'not_configured' }, 503, cors);
+    console.log('not_configured', !!env.CHIP_SECRET_KEY, !!env.CHIP_BRAND_ID);
+    return json(isPreview(request) ? { error: 'not_configured', has_key: !!env.CHIP_SECRET_KEY, has_brand: !!env.CHIP_BRAND_ID } : { error: 'not_configured' }, 503, cors);
   }
 
   let body;
@@ -82,8 +85,10 @@ export async function onRequestPost({ request, env }) {
   }
   if (r.status >= 400 && r.status < 500) {
     // CHIP menolak permintaan: pasti tiada purchase dicipta. Sandaran payment link dibenarkan.
-    console.log('chip_rejected', r.status, (await r.text()).slice(0, 500));
-    return json({ error: 'chip_rejected' }, 502, cors);
+    const detail = (await r.text()).slice(0, 500);
+    console.log('chip_rejected', r.status, detail);
+    // Di preview sahaja, pulangkan butiran ralat CHIP untuk diagnosis (tiada rahsia).
+    return json(isPreview(request) ? { error: 'chip_rejected', chip_status: r.status, detail } : { error: 'chip_rejected' }, 502, cors);
   }
   if (!r.ok) {
     console.log('chip_unknown', r.status, (await r.text()).slice(0, 500));

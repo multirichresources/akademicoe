@@ -300,6 +300,9 @@ form.addEventListener('submit',function(e){
     clearTimeout(timer);
     if(x.s===200&&x.d.checkout_url){goPay(x.d.checkout_url);}
     else if(x.s===400&&MSG[x.d.error]){err.textContent=MSG[x.d.error];reset();}
+    else if(SAFE_FALLBACK[x.d.error]&&/\.akademicoe\.pages\.dev$/.test(location.hostname)){
+      /* Preview sahaja: tunjuk punca, jangan lari ke payment link (untuk diagnosis). */
+      err.textContent='[PREVIEW] '+JSON.stringify(x.d);reset();}
     else if(SAFE_FALLBACK[x.d.error]){goPay(pick.href);}
     else{err.textContent=MSG.retry;reset('Cuba Semula');}
   })
