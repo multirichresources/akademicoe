@@ -55,8 +55,24 @@ details p{margin:10px 0 0}
 .up-yes{width:100%;flex-direction:column;gap:2px;font-size:18px}
 .up-yes small{font-weight:600;font-size:14px;opacity:.9}
 .up-no{color:#0F2A44;font-weight:700;font-size:16px;padding:12px;text-decoration:underline}
+.up-step1{display:contents}
+.up-step2{display:none;flex-direction:column;gap:12px;text-align:left}
+.up.form .up-step1{display:none}.up.form .up-step2{display:flex}
+.up-pkg{background:#FFF6D6;border:2px solid #F2C94C;border-radius:12px;padding:12px 14px;font-weight:700}
+.up-step2 label{font-weight:700;font-size:15px;display:flex;flex-direction:column;gap:6px}
+.up-step2 label small{font-weight:600;color:#5A6B7B}
+.up-step2 input{font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid #C9D8E2;border-radius:10px;min-height:48px;color:#0F2A44}
+.up-step2 input:focus{outline:3px solid #FFD84D;border-color:#0F2A44}
+.up-err{color:#B3261E;font-weight:700;font-size:15px;min-height:1em;margin:0}
+.up-go{border:0;cursor:pointer;width:100%}
+.up-go[disabled]{opacity:.65;cursor:wait}
+.up-back{background:none;border:0;color:#0F2A44;font-weight:700;text-decoration:underline;cursor:pointer;padding:8px;font-size:15px}
+.up-note{font-size:13px;color:#5A6B7B;margin:0;text-align:center}
 @media (max-width:600px){.big{font-size:68px}section{padding:48px 18px}.hero-vis .big{font-size:60px}.hero-vis .price{margin-top:14px;width:100%}}
 </style>
+<!-- Meta Pixel: konfigurasi Pixel ID dalam meta-pixel.js -->
+<script src="meta-pixel.js"></script>
+<script>window.sabunPixel&&sabunPixel.viewContent();</script>
 </head>
 <body>
 
@@ -205,6 +221,7 @@ details p{margin:10px 0 0}
 <div class="up" id="upsell" role="dialog" aria-modal="true" aria-labelledby="up-t">
 <div class="up-box">
 <button class="up-x" type="button" aria-label="Tutup" data-close>&times;</button>
+<div class="up-step1">
 <div class="hand" style="font-size:28px;color:#0E5E73">Tunggu kejap!</div>
 <h3 id="up-t" style="font-size:24px">Nak tambah Sijil Penyertaan Digital?</h3>
 <img src="img/sijil-digital.jpg" alt="Contoh Sijil Penyertaan Kursus Pemprosesan Sabun Komersial Online" width="960" height="640" loading="lazy">
@@ -213,8 +230,23 @@ details p{margin:10px 0 0}
 <li>✓ Sesuai untuk portfolio, resume atau tunjuk pada pelanggan</li>
 <li>✓ Tambah <b>RM30 je</b> dari harga kursus</li>
 </ul>
-<a class="cta up-yes" href="https://pay.chip-in.asia/sabunsijil">Ya, nak kursus + sijil — RM129<small>Kursus penuh + Sijil Penyertaan Digital</small></a>
-<a class="up-no" href="https://pay.chip-in.asia/sabunonline">Tak apa, kursus je — RM99</a>
+<a class="cta up-yes" href="https://pay.chip-in.asia/sabunsijil" data-checkout="sabun-sijil-rm129" data-value="129" data-name="Kursus Sabun Komersial Online + Sijil Digital">Ya, nak kursus + sijil — RM129<small>Kursus penuh + Sijil Penyertaan Digital</small></a>
+<a class="up-no" href="https://pay.chip-in.asia/sabunonline" data-checkout="sabun-online-rm99" data-value="99" data-name="Kursus Sabun Komersial Online">Tak apa, kursus je — RM99</a>
+</div>
+<form class="up-step2" id="up-form" novalidate>
+<h3 style="font-size:22px;text-align:center">Isi maklumat anda</h3>
+<div class="up-pkg" id="up-pkg"></div>
+<label>Nama penuh<small id="up-name-hint">Nama ini dicetak pada sijil. Pastikan ejaan betul.</small>
+<input type="text" name="name" autocomplete="name" required minlength="3" maxlength="120"></label>
+<label>Email<small>Resit pembayaran dihantar ke email ini.</small>
+<input type="email" name="email" autocomplete="email" inputmode="email" required maxlength="254"></label>
+<label>No. telefon <small>(pilihan)</small>
+<input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="cth. 012-345 6789"></label>
+<p class="up-err" id="up-err" role="alert"></p>
+<button type="submit" class="cta up-go" id="up-go">Teruskan ke Pembayaran</button>
+<button type="button" class="up-back" id="up-back">← Tukar pakej</button>
+<p class="up-note">Pembayaran selamat melalui CHIP (FPX, kad, e-wallet). Dengan meneruskan, anda bersetuju maklumat anda diproses untuk pembayaran dan pengukuran iklan seperti dalam <a href="privasi.html" target="_blank" rel="noopener">Notis Privasi</a>.</p>
+</form>
 </div>
 </div>
 
@@ -226,6 +258,56 @@ function close(){up.classList.remove('on');document.body.style.overflow='';if(la
 document.querySelectorAll('a[data-buy]').forEach(function(a){a.addEventListener('click',open);});
 up.addEventListener('click',function(e){if(e.target===up||e.target.hasAttribute('data-close'))close();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&up.classList.contains('on'))close();});
+/* Langkah 2: borang maklumat, kemudian checkout melalui server (/api/checkout). */
+var form=document.getElementById('up-form'),err=document.getElementById('up-err'),go=document.getElementById('up-go'),pick=null;
+var MSG={bad_name:'Sila isi nama penuh.',bad_email:'Sila isi email yang sah.',bad_phone:'No. telefon tidak sah. Contoh: 012-345 6789.',
+  retry:'Ada gangguan sambungan. Tiada bayaran dibuat. Sila tekan butang di bawah untuk cuba semula.'};
+function cookie(n){var m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):'';}
+function fbc(){var c=cookie('_fbc');if(c)return c;var id=new URLSearchParams(location.search).get('fbclid');return id?'fb.1.'+Date.now()+'.'+id:'';}
+function reset(label){go.disabled=false;go.textContent=label||'Teruskan ke Pembayaran';}
+document.querySelectorAll('a[data-checkout]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+    e.preventDefault();pick=a;err.textContent='';reset();
+    document.getElementById('up-pkg').textContent=a.dataset.name+' — RM'+a.dataset.value;
+    document.getElementById('up-name-hint').style.display=a.dataset.value==='129'?'':'none';
+    up.classList.add('form');form.elements.name.focus();
+  });
+});
+document.getElementById('up-back').addEventListener('click',function(){up.classList.remove('form');err.textContent='';});
+var _close=close;close=function(){_close();up.classList.remove('form');};
+function goPay(url){
+  if(window.sabunPixel)sabunPixel.initiateCheckout(pick.dataset.checkout,Number(pick.dataset.value),pick.dataset.name);
+  setTimeout(function(){location.href=url;},typeof window.fbq==='function'?300:0);
+}
+/* Sandaran ke payment link HANYA bila pasti tiada purchase dicipta oleh server
+   (server belum dikonfigurasi, atau CHIP menolak permintaan). Jualan melalui
+   sandaran tidak direkod sebagai Purchase dalam Meta. */
+var SAFE_FALLBACK={not_configured:1,chip_rejected:1};
+form.addEventListener('submit',function(e){
+  e.preventDefault();if(!pick||go.disabled)return;
+  var f=form.elements,name=f.name.value.trim(),email=f.email.value.trim(),phone=f.phone.value.trim();
+  if(name.length<3){err.textContent=MSG.bad_name;f.name.focus();return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err.textContent=MSG.bad_email;f.email.focus();return;}
+  err.textContent='';go.disabled=true;go.textContent='Sedang ke pembayaran…';
+  var api=window.SABUN_CHECKOUT_API;
+  if(!api){goPay(pick.href);return;}
+  var ctrl=window.AbortController?new AbortController():null,timer=setTimeout(function(){if(ctrl)ctrl.abort();},15000);
+  fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl?ctrl.signal:undefined,
+    body:JSON.stringify({pkg:pick.dataset.checkout,name:name,email:email,phone:phone,fbp:cookie('_fbp'),fbc:fbc()})})
+  .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {s:r.status,d:d||{}};});})
+  .then(function(x){
+    clearTimeout(timer);
+    if(x.s===200&&x.d.checkout_url){goPay(x.d.checkout_url);}
+    else if(x.s===400&&MSG[x.d.error]){err.textContent=MSG[x.d.error];reset();}
+    else if(SAFE_FALLBACK[x.d.error]&&/\.akademicoe\.pages\.dev$/.test(location.hostname)){
+      /* Preview sahaja: tunjuk punca, jangan lari ke payment link (untuk diagnosis). */
+      err.textContent='[PREVIEW] '+JSON.stringify(x.d);reset();}
+    else if(SAFE_FALLBACK[x.d.error]){goPay(pick.href);}
+    else{err.textContent=MSG.retry;reset('Cuba Semula');}
+  })
+  .catch(function(){clearTimeout(timer);err.textContent=MSG.retry;reset('Cuba Semula');});
+});
 })();
 </script>
 </body>
