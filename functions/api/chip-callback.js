@@ -29,7 +29,14 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: false }, 400);
   }
 
-  if (p.status !== 'paid' && p.event_type !== 'purchase.paid') {
+  // Sahkan bayaran secara ketat (skema CHIP: success_callback = snapshot Purchase + event_type).
+  //  - event_type mesti 'purchase.paid'
+  //  - status mesti 'paid' (status lain termasuk tiada status = ditolak)
+  //  - payment mesti ada (CHIP: null untuk purchase yang belum dibayar)
+  // Jika mana-mana tidak sepadan (termasuk nilai bercanggah), tiada Purchase dihantar.
+  const paid = p.event_type === 'purchase.paid' && p.status === 'paid' && p.payment != null;
+  console.log('callback', p.id, 'event_type=' + p.event_type, 'status=' + p.status, 'payment=' + (p.payment != null));
+  if (!paid) {
     return json({ ok: true, skipped: 'not_paid' }, 200);
   }
 
