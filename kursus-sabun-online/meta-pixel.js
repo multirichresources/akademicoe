@@ -6,6 +6,11 @@ window.META_PIXEL_ID = '5132946876948108';
 /* KONFIGURASI: alamat server checkout (Cloudflare Pages Function).
    Kosongkan untuk guna payment link CHIP terus (jualan tidak direkod sebagai Purchase). */
 window.SABUN_CHECKOUT_API = 'https://akademicoe.pages.dev/api/checkout';
+// Di preview Cloudflare (*.akademicoe.pages.dev), guna server preview yang sama
+// supaya boleh diuji sebelum merge.
+if (/\.akademicoe\.pages\.dev$/.test(location.hostname)) {
+  window.SABUN_CHECKOUT_API = location.origin + '/api/checkout';
+}
 
 /* Purchase TIDAK dihantar dari browser. Purchase hanya dihantar oleh server
    (/api/chip-callback) selepas CHIP mengesahkan bayaran dengan tandatangan. */
