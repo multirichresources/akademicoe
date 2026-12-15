@@ -96,5 +96,5 @@ export async function onRequestPost({ request, env }) {
   }
   const purchase = await r.json();
   if (!purchase.checkout_url) return json({ error: 'chip_unknown' }, 504, cors);
-  return json({ checkout_url: purchase.checkout_url }, 200, cors);
+  return json({ checkout_url: purchase.checkout_url, id: purchase.id }, 200, cors);
 }

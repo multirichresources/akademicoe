@@ -97,11 +97,27 @@ ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px
 </section>
 
 <section class="card">
-<h2>🎓 Ambil pakej dengan Sijil Digital?</h2>
+<h2>🎓 Sijil Penyertaan Digital Anda</h2>
+<div id="sj-ok" hidden>
+<p>Tahniah! Sijil anda sudah sedia. Tekan butang di bawah untuk muat turun dalam bentuk PDF.</p>
+<a class="dl" id="sj-dl" href="#" rel="noopener">📄 Muat Turun Sijil (PDF)</a>
+<p class="small">Nama pada sijil ikut nama yang diisi semasa pembayaran. Ejaan salah? WhatsApp kami di 010-311 5982 untuk pembetulan.</p>
+</div>
+<div id="sj-no">
 <p style="background:#FFF6D6;border:2px solid #F2C94C;border-radius:12px;padding:12px 14px;font-weight:700">📌 Link video kursus ada di bahagian atas halaman ini. Simpan (bookmark) halaman ini dulu sebelum tekan butang WhatsApp.</p>
-
-<p>Sijil Penyertaan Digital akan dihantar melalui WhatsApp. Tekan butang di bawah dan hantar nama penuh anda untuk dicetak pada sijil.</p>
+<p>Butang muat turun sijil hanya muncul pada telefon atau komputer yang anda guna semasa membuat bayaran. Jika anda buka halaman ini dari peranti lain, tekan butang di bawah dan kami akan hantar sijil anda.</p>
 <a class="dl wa" href="https://wa.me/60103115982?text=Saya%20dah%20bayar%20Kursus%20Sabun%20Online%20%2B%20Sijil.%0ALink%20akses%20kursus%20saya%3A%20https%3A%2F%2Fakademicoe.info%2Fkursus-sabun-online%2Fakses-sijil-r8t3w6.html%0ANama%20penuh%20untuk%20sijil%3A%20" target="_blank" rel="noopener">💬 Hantar Nama Untuk Sijil</a>
+</div>
+<script>
+(function(){
+  var RE=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,pid='';
+  try{var q=new URLSearchParams(location.search).get('pid');if(q&&RE.test(q)){localStorage.setItem('sabun_sijil_pid',q);}pid=localStorage.getItem('sabun_sijil_pid')||'';}catch(e){}
+  if(!RE.test(pid))return;
+  var base=(window.SABUN_CHECKOUT_API||'https://akademicoe.pages.dev/api/checkout').replace(/\/api\/checkout$/,'');
+  document.getElementById('sj-dl').href=base+'/api/sijil?pid='+encodeURIComponent(pid);
+  document.getElementById('sj-ok').hidden=false;document.getElementById('sj-no').hidden=true;
+})();
+</script>
 <p class="small">Ada masalah akses? WhatsApp kami di 010-311 5982.</p>
 </section>
 
