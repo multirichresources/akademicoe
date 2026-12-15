@@ -45,7 +45,23 @@ ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px
 <p>Selamat datang ke Kursus Pemprosesan Sabun Komersial BR Online Academy.</p>
 <div class="paid">✅ Pembayaran anda telah berjaya!</div>
 <p>Anda kini mempunyai akses penuh kepada bahan pembelajaran kursus. Berikut ialah pautan akses anda.</p>
-<p style="font-weight:700;color:#FFD84D">📌 Simpan (bookmark) halaman ini supaya mudah dirujuk semula.</p>
+<p style="font-weight:700;color:#FFD84D">📌 Simpan link halaman ini supaya anda tidak hilang akses kursus.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px">
+<a class="dl wa" id="sv-wa" href="#" target="_blank" rel="noopener">💬 Hantar Link ke WhatsApp Saya</a>
+<button type="button" class="dl" id="sv-cp" style="border:0;cursor:pointer;font-family:inherit">📋 Salin Link</button>
+</div>
+<p style="font-size:14px;opacity:.85;margin-top:6px">Tip: Dalam WhatsApp, pilih chat nama anda sendiri ("Message yourself") dan hantar.</p>
+<script>
+(function(){
+  
+  var link=location.href.split('#')[0];
+  document.getElementById('sv-wa').href='https://wa.me/?text='+encodeURIComponent('Link akses Kursus Sabun Online saya (simpan, jangan padam):\n'+link);
+  document.getElementById('sv-cp').addEventListener('click',function(){
+    var b=this,done=function(){b.textContent='✅ Link disalin';setTimeout(function(){b.textContent='📋 Salin Link';},2500);};
+    if(navigator.clipboard){navigator.clipboard.writeText(link).then(done,function(){prompt('Salin link ini:',link);});}else{prompt('Salin link ini:',link);}
+  });
+})();
+</script>
 </div>
 
 <section class="card">
