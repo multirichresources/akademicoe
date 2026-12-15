@@ -5,6 +5,7 @@ import {
   PRODUCTS, SITE, META_API, META_PIXEL_ID, json, sha256, b64urlDecode,
   verifyChipSignature, getChipPublicKey,
 } from '../../lib/sabun.js';
+import { hantarEmelAkses } from '../../lib/emel.js';
 
 export async function onRequestPost({ request, env }) {
   const raw = await request.arrayBuffer();
@@ -46,6 +47,18 @@ export async function onRequestPost({ request, env }) {
   if (!product || total !== product.price || (p.purchase.currency || 'MYR') !== 'MYR') {
     console.log('product_mismatch', t.p, total);
     return json({ ok: true, skipped: 'mismatch' }, 200);
+  }
+
+  // Emel link akses (dan sijil untuk RM129) kepada pembeli. Gagal emel tidak menghalang Meta.
+  const c0 = p.client || {};
+  if (c0.email) {
+    await hantarEmelAkses(env, {
+      email: String(c0.email).trim(),
+      nama: c0.full_name || 'Peserta',
+      akses: product.akses,
+      pid: p.id,
+      sijil: t.p === 'sabun-sijil-rm129',
+    });
   }
 
   if (p.is_test && !env.META_TEST_EVENT_CODE) {
