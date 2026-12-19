@@ -301,6 +301,8 @@ form.addEventListener('submit',function(e){
     if(x.s===200&&x.d.checkout_url){
       /* Simpan ID pembelian supaya halaman akses boleh jana sijil PDF. */
       if(x.d.id&&pick.dataset.value==='129'){try{localStorage.setItem('sabun_sijil_pid',x.d.id);}catch(e){}}
+      /* ID pembelian RM99: halaman akses guna untuk naik taraf sijil RM30. */
+      if(x.d.id&&pick.dataset.value==='99'){try{localStorage.setItem('sabun_pid',x.d.id);}catch(e){}}
       goPay(x.d.checkout_url);}
     else if(x.s===400&&MSG[x.d.error]){err.textContent=MSG[x.d.error];reset();}
     else if(SAFE_FALLBACK[x.d.error]&&/\.akademicoe\.pages\.dev$/.test(location.hostname)){

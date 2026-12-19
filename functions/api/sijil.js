@@ -1,13 +1,12 @@
 // GET /api/sijil?pid=<CHIP purchase id>
-// Jana Sijil Penyertaan (PDF) untuk pembeli pakej RM129 yang SAH dibayar.
+// Jana Sijil Penyertaan (PDF) untuk pembeli pakej RM129 atau naik taraf sijil RM30 yang SAH dibayar.
 // Nama & tarikh diambil terus dari rekod CHIP (nama yang diisi semasa bayar, tarikh bayaran).
 //
 // Pilihan admin (pembetulan ejaan nama): &nama=<nama betul>&k=<SIJIL_ADMIN_KEY>
 // Hanya aktif jika environment variable SIJIL_ADMIN_KEY ditetapkan di Cloudflare.
-import { PRODUCTS, CHIP_API } from '../../lib/sabun.js';
+import { HARGA_SIJIL, CHIP_API } from '../../lib/sabun.js';
 import { buatSijil, tarikhMY, namaSijil } from '../../lib/sijil-pdf.js';
 
-const SIJIL = PRODUCTS['sabun-sijil-rm129'];
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const TEMPLATE = '/kursus-sabun-online/img/sijil-template.jpg';
 
@@ -50,9 +49,9 @@ export async function onRequestGet({ request, env }) {
     console.log('sijil_not_paid', pid, p.status);
     return page(402, 'Bayaran belum disahkan', 'Bayaran untuk pembelian ini belum disahkan. Jika anda baru sahaja membayar, tunggu 1–2 minit dan cuba semula.');
   }
-  if (total !== SIJIL.price || currency !== 'MYR') {
+  if (!HARGA_SIJIL.includes(total) || currency !== 'MYR') {
     console.log('sijil_wrong_pkg', pid, total);
-    return page(403, 'Pakej tanpa sijil', 'Pembelian ini adalah pakej tanpa sijil. Hubungi kami jika anda ingin menaik taraf ke pakej dengan sijil.');
+    return page(403, 'Pakej tanpa sijil', 'Pembelian ini adalah pakej tanpa sijil. Anda boleh tambah sijil (RM30) dari halaman akses kursus anda.');
   }
 
   let nama = namaSijil(p.client && p.client.full_name);

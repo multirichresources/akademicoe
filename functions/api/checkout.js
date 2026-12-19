@@ -2,7 +2,7 @@
 // Cipta purchase CHIP untuk pakej yang dipilih dan pulangkan checkout_url.
 // Badan: { pkg, name, email, phone?, fbp?, fbc?, source_url? }
 import {
-  PRODUCTS, SITE, CHIP_API, corsHeaders, json, normalizePhone, b64urlEncode,
+  PRODUCTS, SITE, CHIP_API, UUID_RE, corsHeaders, json, normalizePhone, b64urlEncode, semakPurchase,
 } from '../../lib/sabun.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -37,6 +37,24 @@ export async function onRequestPost({ request, env }) {
   if (!EMAIL_RE.test(email)) return json({ error: 'bad_email' }, 400, cors);
   if (body.phone && !phone) return json({ error: 'bad_phone' }, 400, cors);
 
+  // Naik taraf (cth. sijil RM30): mesti ada pembelian asal yang SAH dibayar.
+  let ref = null;
+  if (product.naikTarafDari) {
+    ref = String(body.ref || '').trim();
+    if (!UUID_RE.test(ref)) return json({ error: 'bad_ref' }, 400, cors);
+    const asal = PRODUCTS[product.naikTarafDari];
+    const c = await semakPurchase(env, ref);
+    if (!c.ok && c.sebab === 'tiada') return json({ error: 'bad_ref' }, 400, cors);
+    if (!c.ok) {
+      console.log('ref_check_error', ref, c.status);
+      return json({ error: 'chip_unknown' }, 504, cors);
+    }
+    if (!c.paid || c.total !== asal.price || c.currency !== 'MYR') {
+      console.log('ref_not_eligible', ref, c.total, c.paid);
+      return json({ error: 'bad_ref' }, 400, cors);
+    }
+  }
+
   // Data padanan iklan Meta, dibawa ke callback. Tiada data peribadi di sini.
   const ua = (request.headers.get('User-Agent') || '').slice(0, 160);
   const ip = request.headers.get('CF-Connecting-IP') || '';
@@ -55,9 +73,11 @@ export async function onRequestPost({ request, env }) {
       currency: 'MYR',
       products: [{ name: product.name, price: product.price, quantity: 1 }],
     },
+    ...(ref ? { reference: 'naiktaraf:' + ref } : {}),
     success_redirect: SITE + product.akses,
-    failure_redirect: SITE,
-    cancel_redirect: SITE,
+    // Pembeli naik taraf kembali ke halaman akses mereka jika batal/gagal.
+    failure_redirect: SITE + (product.balik || ''),
+    cancel_redirect: SITE + (product.balik || ''),
     success_callback: self + '/api/chip-callback?t=' + token,
     send_receipt: true,
     platform: 'web',

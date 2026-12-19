@@ -49,7 +49,7 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: true, skipped: 'mismatch' }, 200);
   }
 
-  // Emel link akses (dan sijil untuk RM129) kepada pembeli. Gagal emel tidak menghalang Meta.
+  // Emel link akses (dan sijil untuk RM129 / naik taraf RM30) kepada pembeli. Gagal emel tidak menghalang Meta.
   const c0 = p.client || {};
   if (c0.email) {
     await hantarEmelAkses(env, {
@@ -57,7 +57,8 @@ export async function onRequestPost({ request, env }) {
       nama: c0.full_name || 'Peserta',
       akses: product.akses,
       pid: p.id,
-      sijil: t.p === 'sabun-sijil-rm129',
+      sijil: !!product.sijil,
+      naikTaraf: !!product.naikTarafDari,
     });
   }
 

@@ -33,6 +33,12 @@ ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px
 .hand{font-family:'Caveat',cursive;font-size:30px;color:#0E5E73}
 .sign{font-weight:800;letter-spacing:.04em}
 .small{font-size:14px;color:#5A6B7B}
+.sj-up{border:2px solid #F2C94C}
+.in{display:block;width:100%;margin-top:6px;padding:12px 14px;font:inherit;font-size:16px;border:1.5px solid #B8CCD8;border-radius:10px;background:#fff;color:#0F2A44}
+.in:focus{outline:3px solid #FFD84D;border-color:#0E5E73}
+.sj-err{color:#B42318;font-weight:700;margin:0;min-height:0}
+.sj-err:empty{display:none}
+.dl[disabled]{opacity:.7;cursor:wait}
 </style>
 <script src="meta-pixel.js"></script>
 </head>
@@ -112,14 +118,69 @@ ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px
 <p>Semua bahan pembelajaran boleh diakses secara online. Simpan halaman ini supaya mudah dirujuk semula.</p>
 </section>
 
-<section class="card">
-<h2>🎓 Ambil pakej dengan Sijil Digital?</h2>
-<p style="background:#FFF6D6;border:2px solid #F2C94C;border-radius:12px;padding:12px 14px;font-weight:700">📌 Link video kursus ada di bahagian atas halaman ini. Simpan (bookmark) halaman ini dulu sebelum tekan butang WhatsApp.</p>
-
-<p>Sijil Penyertaan Digital akan dihantar melalui WhatsApp. Tekan butang di bawah dan hantar nama penuh anda untuk dicetak pada sijil.</p>
-<a class="dl wa" href="https://wa.me/60103115982?text=Saya%20dah%20bayar%20Kursus%20Sabun%20Online%20%2B%20Sijil.%0ALink%20akses%20kursus%20saya%3A%20https%3A%2F%2Fakademicoe.info%2Fkursus-sabun-online%2Fakses-k7m4q9x2.html%0ANama%20penuh%20untuk%20sijil%3A%20" target="_blank" rel="noopener">💬 Hantar Nama Untuk Sijil</a>
+<section class="card sj-up" id="sijil">
+<h2>🎓 Nak Sijil Penyertaan Digital? Tambah RM30</h2>
+<p>Pakej anda ialah <b>kursus sahaja (tanpa sijil)</b>. Kalau nak sijil dengan nama penuh anda, boleh tambah sekarang.</p>
+<img src="img/sijil-digital.jpg" alt="Contoh Sijil Penyertaan Kursus Pemprosesan Sabun Komersial Online" width="960" height="640" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid #D9E7EE">
+<ul>
+<li>✅ Sijil dengan nama penuh anda (PDF, terus boleh muat turun)</li>
+<li>✅ Sesuai untuk portfolio, resume atau tunjuk pada pelanggan</li>
+<li>✅ Bayar sekali RM30 sahaja melalui FPX, kad atau e-wallet</li>
+</ul>
+<form id="sj-form" novalidate hidden style="display:flex;flex-direction:column;gap:10px">
+<label style="font-weight:700">Nama penuh untuk sijil<br><small class="small" style="font-weight:400">Nama ini dicetak pada sijil. Pastikan ejaan betul.</small>
+<input class="in" type="text" name="name" autocomplete="name" required minlength="3" maxlength="120"></label>
+<label style="font-weight:700">Email<br><small class="small" style="font-weight:400">Resit dan link sijil dihantar ke email ini.</small>
+<input class="in" type="email" name="email" autocomplete="email" inputmode="email" required maxlength="254"></label>
+<p class="sj-err" id="sj-err" role="alert"></p>
+<button type="submit" class="dl" id="sj-go" style="border:0;cursor:pointer;font-family:inherit">🎓 Tambah Sijil — RM30</button>
+<p class="small">Selepas bayaran, anda dibawa ke halaman sijil untuk muat turun. Semua modul kekal sama.</p>
+</form>
+<div id="sj-tiada">
+<p class="small">Untuk tambah sijil secara online, buka halaman ini dari link dalam emel pembelian anda (atau dari telefon/komputer yang anda guna semasa membayar). Atau WhatsApp kami, kami bantu uruskan.</p>
+<a class="dl wa" href="https://wa.me/60103115982?text=Saya%20nak%20tambah%20Sijil%20Digital%20(RM30)%20untuk%20Kursus%20Sabun%20Online.%0AEmail%20semasa%20beli%20kursus%3A%20" target="_blank" rel="noopener">💬 WhatsApp Untuk Tambah Sijil</a>
+</div>
 <p class="small">Ada masalah akses? WhatsApp kami di 010-311 5982.</p>
 </section>
+<script>
+(function(){
+  var RE=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,ref='';
+  /* ID pembelian RM99: dari link emel (?pid=) atau disimpan semasa bayar di peranti ini. */
+  try{var q=new URLSearchParams(location.search).get('pid');if(q&&RE.test(q)){localStorage.setItem('sabun_pid',q);}ref=localStorage.getItem('sabun_pid')||'';}catch(e){}
+  var api=window.SABUN_CHECKOUT_API;
+  if(!RE.test(ref)||!api)return;
+  var form=document.getElementById('sj-form'),err=document.getElementById('sj-err'),go=document.getElementById('sj-go');
+  form.hidden=false;document.getElementById('sj-tiada').hidden=true;
+  var MSG={bad_name:'Sila isi nama penuh untuk sijil.',bad_email:'Sila isi email yang sah.',
+    bad_ref:'Kami tak dapat sahkan pembelian kursus anda. Sila WhatsApp kami di 010-311 5982.',
+    retry:'Ada gangguan sambungan. Tiada bayaran dibuat. Sila cuba semula.'};
+  function reset(t){go.disabled=false;go.textContent=t||'🎓 Tambah Sijil — RM30';}
+  function cookie(n){var m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):'';}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();if(go.disabled)return;
+    var f=form.elements,name=f.name.value.trim(),email=f.email.value.trim();
+    if(name.length<3){err.textContent=MSG.bad_name;f.name.focus();return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err.textContent=MSG.bad_email;f.email.focus();return;}
+    err.textContent='';go.disabled=true;go.textContent='Sedang ke pembayaran…';
+    var ctrl=window.AbortController?new AbortController():null,timer=setTimeout(function(){if(ctrl)ctrl.abort();},15000);
+    fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl?ctrl.signal:undefined,
+      body:JSON.stringify({pkg:'sabun-sijil-naiktaraf-rm30',ref:ref,name:name,email:email,fbp:cookie('_fbp'),fbc:cookie('_fbc')})})
+    .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {s:r.status,d:d||{}};});})
+    .then(function(x){
+      clearTimeout(timer);
+      if(x.s===200&&x.d.checkout_url){
+        /* Halaman sijil guna ID ini untuk butang muat turun. */
+        if(x.d.id){try{localStorage.setItem('sabun_sijil_pid',x.d.id);}catch(e){}}
+        if(window.sabunPixel)sabunPixel.initiateCheckout('sabun-sijil-naiktaraf-rm30',30,'Naik Taraf Sijil Digital Kursus Sabun Online');
+        setTimeout(function(){location.href=x.d.checkout_url;},typeof window.fbq==='function'?300:0);
+      }
+      else if(MSG[x.d.error]){err.textContent=MSG[x.d.error];reset();}
+      else{err.textContent=MSG.retry;reset('Cuba Semula');}
+    })
+    .catch(function(){clearTimeout(timer);err.textContent=MSG.retry;reset('Cuba Semula');});
+  });
+})();
+</script>
 
 <div class="end">
 <p style="margin:0">Semoga ilmu yang diperoleh membantu anda menghasilkan produk sabun sendiri dan membuka peluang menjana pendapatan.</p>
