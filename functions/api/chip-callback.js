@@ -2,7 +2,7 @@
 // Dipanggil oleh CHIP (success_callback) bila purchase dibayar.
 // Sahkan tandatangan CHIP, kemudian hantar Purchase ke Meta Conversions API.
 import {
-  PRODUCTS, SITE, META_API, META_PIXEL_ID, json, sha256, b64urlDecode,
+  PRODUCTS, SITE, json, b64urlDecode, dataPengguna, hantarMeta,
   verifyChipSignature, getChipPublicKey,
 } from '../../lib/sabun.js';
 import { hantarEmelAkses } from '../../lib/emel.js';
@@ -42,10 +42,13 @@ export async function onRequestPost({ request, env }) {
   }
 
   const t = b64urlDecode(new URL(request.url).searchParams.get('t') || '') || {};
-  const product = PRODUCTS[t.p];
+  // Data padanan dari checkout: purchase.metadata (baru), atau token URL (pembelian lama).
+  const m = (p.purchase && p.purchase.metadata && typeof p.purchase.metadata === 'object') ? p.purchase.metadata : {};
+  const pkg = t.p || m.pkg;
+  const product = PRODUCTS[pkg];
   const total = p.purchase && Number(p.purchase.total);
   if (!product || total !== product.price || (p.purchase.currency || 'MYR') !== 'MYR') {
-    console.log('product_mismatch', t.p, total);
+    console.log('product_mismatch', pkg, total);
     return json({ ok: true, skipped: 'mismatch' }, 200);
   }
 
@@ -71,14 +74,15 @@ export async function onRequestPost({ request, env }) {
   }
 
   const client = p.client || {};
-  const user = {};
-  if (client.email) user.em = [await sha256(String(client.email).trim().toLowerCase())];
-  const phoneDigits = String(client.phone || '').replace(/\D/g, '');
-  if (phoneDigits) user.ph = [await sha256(phoneDigits)];
-  if (t.i) user.client_ip_address = t.i;
-  if (t.u) user.client_user_agent = t.u;
-  if (t.b) user.fbp = t.b;
-  if (t.c) user.fbc = t.c;
+  const user = await dataPengguna({
+    email: client.email,
+    phone: client.phone,
+    name: client.full_name,
+    ip: m.ip || t.i,
+    ua: m.ua || t.u,
+    fbp: m.fbp || t.b,
+    fbc: m.fbc || t.c,
+  });
 
   const event = {
     event_name: 'Purchase',
@@ -90,7 +94,7 @@ export async function onRequestPost({ request, env }) {
     custom_data: {
       currency: 'MYR',
       value: product.price / 100,
-      content_ids: [t.p],
+      content_ids: [pkg],
       content_name: product.name,
       content_type: 'product',
       num_items: 1,
@@ -98,15 +102,9 @@ export async function onRequestPost({ request, env }) {
     },
   };
 
-  const body = { data: [event] };
-  if (env.META_TEST_EVENT_CODE) body.test_event_code = env.META_TEST_EVENT_CODE;
-
-  const r = await fetch(
-    META_API + '/' + META_PIXEL_ID + '/events?access_token=' + encodeURIComponent(env.META_CAPI_TOKEN),
-    { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }
-  );
+  const r = await hantarMeta(env, [event]);
   if (!r.ok) {
-    console.log('meta_failed', r.status, (await r.text()).slice(0, 500));
+    console.log('meta_failed', r.status, r.detail);
     return json({ ok: false }, 502); // CHIP akan cuba semula
   }
   return json({ ok: true }, 200);

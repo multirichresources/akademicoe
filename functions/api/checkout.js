@@ -1,8 +1,9 @@
 // POST /api/checkout
 // Cipta purchase CHIP untuk pakej yang dipilih dan pulangkan checkout_url.
-// Badan: { pkg, name, email, phone?, fbp?, fbc?, source_url? }
+// Badan: { pkg, name, email, phone?, fbp?, fbc?, eid?, source_url? }
 import {
   PRODUCTS, SITE, CHIP_API, UUID_RE, corsHeaders, json, normalizePhone, b64urlEncode, semakPurchase,
+  bersihFb, dataPengguna, hantarMeta,
 } from '../../lib/sabun.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -13,7 +14,7 @@ export async function onRequestOptions({ request }) {
   return new Response(null, { status: 204, headers: corsHeaders(request) });
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   const cors = corsHeaders(request);
   if (!env.CHIP_SECRET_KEY || !env.CHIP_BRAND_ID) {
     console.log('not_configured', !!env.CHIP_SECRET_KEY, !!env.CHIP_BRAND_ID);
@@ -55,11 +56,16 @@ export async function onRequestPost({ request, env }) {
     }
   }
 
-  // Data padanan iklan Meta, dibawa ke callback. Tiada data peribadi di sini.
-  const ua = (request.headers.get('User-Agent') || '').slice(0, 160);
+  // Data padanan iklan Meta (fbp, fbc, IP, browser) dibawa ke callback dalam
+  // purchase.metadata CHIP. Dulu ia dalam URL callback, tapi CHIP hadkan URL itu
+  // 500 aksara: bila ada fbc (klik iklan), URL terlalu panjang dan fbc/fbp tercicir.
+  const ua = (request.headers.get('User-Agent') || '').slice(0, 400);
   const ip = request.headers.get('CF-Connecting-IP') || '';
-  const clean = (v, n) => (typeof v === 'string' && /^fb\.\d\.\d+\./.test(v) ? v.slice(0, n) : undefined);
-  const token = b64urlEncode({ p: body.pkg, u: ua, i: ip, b: clean(body.fbp, 60), c: clean(body.fbc, 200) });
+  const fbp = bersihFb(body.fbp, 80);
+  const fbc = bersihFb(body.fbc, 600);
+  const metadata = { pkg: body.pkg, ip, ua, ...(fbp ? { fbp } : {}), ...(fbc ? { fbc } : {}) };
+  // Token URL tetap bawa data asas (bawah 500 aksara) sebagai sandaran jika metadata tiada.
+  const token = b64urlEncode({ p: body.pkg, i: ip, b: fbp, u: ua.slice(0, 100) });
 
   const self = new URL(request.url).origin;
   const payload = {
@@ -72,6 +78,7 @@ export async function onRequestPost({ request, env }) {
     purchase: {
       currency: 'MYR',
       products: [{ name: product.name, price: product.price, quantity: 1 }],
+      metadata,
     },
     ...(ref ? { reference: 'naiktaraf:' + ref } : {}),
     success_redirect: SITE + product.akses,
@@ -93,9 +100,9 @@ export async function onRequestPost({ request, env }) {
   try {
     r = await create();
     if (r.status === 400) {
-      // Jika CHIP tolak (cth. URL callback terlalu panjang), cuba lagi dengan token minimum.
+      // Cuba sekali lagi tanpa metadata (data asas masih dalam token URL).
       console.log('chip_400_retry', (await r.text()).slice(0, 300));
-      payload.success_callback = self + '/api/chip-callback?t=' + b64urlEncode({ p: body.pkg, i: ip, u: ua.slice(0, 100) });
+      delete payload.purchase.metadata;
       r = await create();
     }
   } catch (e) {
@@ -116,5 +123,37 @@ export async function onRequestPost({ request, env }) {
   }
   const purchase = await r.json();
   if (!purchase.checkout_url) return json({ error: 'chip_unknown' }, 504, cors);
+
+  // Salinan InitiateCheckout ke Conversions API (event_id sama dengan Pixel browser, Meta dedup).
+  // Tidak menghalang pembeli: berjalan selepas respons dihantar.
+  const eid = typeof body.eid === 'string' && /^[a-z]{2}-[a-z0-9-]{6,40}$/.test(body.eid) ? body.eid : 'ic-' + purchase.id;
+  const kirim = hantarInitiateCheckout(request, env, {
+    eid, product, pkg: body.pkg, email, phone: phone ? phone.digits : null, name, ip, ua, fbp, fbc,
+  }).catch((e) => console.log('ic_error', String(e)));
+  if (typeof waitUntil === 'function') waitUntil(kirim); else await kirim;
   return json({ checkout_url: purchase.checkout_url, id: purchase.id }, 200, cors);
+}
+
+async function hantarInitiateCheckout(request, env, d) {
+  if (!env.META_CAPI_TOKEN) return;
+  // Preview: jangan hantar ke Meta kecuali kod Test Events dipasang.
+  if (isPreview(request) && !env.META_TEST_EVENT_CODE) return;
+  const event = {
+    event_name: 'InitiateCheckout',
+    event_time: Math.floor(Date.now() / 1000),
+    event_id: d.eid,
+    action_source: 'website',
+    event_source_url: SITE,
+    user_data: await dataPengguna(d),
+    custom_data: {
+      currency: 'MYR',
+      value: d.product.price / 100,
+      content_ids: [d.pkg],
+      content_name: d.product.name,
+      content_type: 'product',
+      num_items: 1,
+    },
+  };
+  const r = await hantarMeta(env, [event]);
+  if (!r.ok) console.log('ic_meta_failed', r.status, r.detail);
 }

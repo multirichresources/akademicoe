@@ -162,16 +162,17 @@ ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px
     if(name.length<3){err.textContent=MSG.bad_name;f.name.focus();return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err.textContent=MSG.bad_email;f.email.focus();return;}
     err.textContent='';go.disabled=true;go.textContent='Sedang ke pembayaran…';
+    var eid=window.sabunPixel?sabunPixel.eventId('ic'):'',fbc=window.sabunPixel?sabunPixel.fbc():cookie('_fbc');
     var ctrl=window.AbortController?new AbortController():null,timer=setTimeout(function(){if(ctrl)ctrl.abort();},15000);
     fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl?ctrl.signal:undefined,
-      body:JSON.stringify({pkg:'sabun-sijil-naiktaraf-rm30',ref:ref,name:name,email:email,fbp:cookie('_fbp'),fbc:cookie('_fbc')})})
+      body:JSON.stringify({pkg:'sabun-sijil-naiktaraf-rm30',ref:ref,name:name,email:email,fbp:cookie('_fbp'),fbc:fbc,eid:eid})})
     .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {s:r.status,d:d||{}};});})
     .then(function(x){
       clearTimeout(timer);
       if(x.s===200&&x.d.checkout_url){
         /* Halaman sijil guna ID ini untuk butang muat turun. */
         if(x.d.id){try{localStorage.setItem('sabun_sijil_pid',x.d.id);}catch(e){}}
-        if(window.sabunPixel)sabunPixel.initiateCheckout('sabun-sijil-naiktaraf-rm30',30,'Naik Taraf Sijil Digital Kursus Sabun Online');
+        if(window.sabunPixel)sabunPixel.initiateCheckout('sabun-sijil-naiktaraf-rm30',30,'Naik Taraf Sijil Digital Kursus Sabun Online',eid);
         setTimeout(function(){location.href=x.d.checkout_url;},typeof window.fbq==='function'?300:0);
       }
       else if(MSG[x.d.error]){err.textContent=MSG[x.d.error];reset();}
