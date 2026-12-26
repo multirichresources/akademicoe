@@ -1,7 +1,7 @@
 /* ===== Meta Pixel: Kursus Bisnes E-Kad Dari Rumah =====
    KONFIGURASI: Pixel ID (Dataset ID) dari Meta Events Manager. Bukan rahsia.
    Kosongkan nilai ini untuk mematikan Pixel sepenuhnya. */
-window.META_PIXEL_ID = ''; /* belum dipasang: tunggu dataset e-kad */
+window.META_PIXEL_ID = '2142217420500204'; /* Dataset: Kursus Bisnes E-Kad Online */
 
 /* KONFIGURASI: alamat server checkout (Cloudflare Pages Function).
    Kosongkan untuk guna payment link CHIP terus (jualan tidak direkod sebagai Purchase). */
