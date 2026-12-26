@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akses Kursus — Kursus Bisnes E-Kad Dari Rumah + Sijil</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Playfair+Display:wght@800&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;color:#2B1418;background:#FBF5EC;line-height:1.55;font-size:17px}
+.wrap{max-width:680px;margin:0 auto;padding:28px 16px 56px;display:flex;flex-direction:column;gap:18px}
+.hero{background:#5E1020;color:#fff;border-radius:22px;padding:30px 22px;text-align:center;display:flex;flex-direction:column;gap:10px;border-bottom:4px solid #D4A64A}
+.hero h1{margin:0;font-family:'Playfair Display',Georgia,serif;font-size:clamp(24px,5vw,30px);font-weight:800;line-height:1.2}
+.hero p{margin:0;color:#F0DCC8}
+.paid{align-self:center;background:#EDF6EC;color:#2E7D32;font-weight:800;padding:8px 16px;border-radius:999px;font-size:16px}
+.card{background:#fff;border:1px solid #EADBC8;border-radius:20px;padding:22px 18px;display:flex;flex-direction:column;gap:12px}
+h2{margin:0;font-size:21px;font-weight:800}
+.card p{margin:0}
+details.m{background:#F5E9DA;border-radius:14px}
+details.m summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:800;display:flex;justify-content:space-between;gap:12px;min-height:48px;align-items:center}
+details.m summary::-webkit-details-marker{display:none}
+details.m summary::after{content:'▾';color:#7A1A2C}
+details.m[open] summary::after{content:'▴'}
+.vids{display:flex;flex-direction:column;gap:8px;padding:0 12px 14px}
+.mod{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid #EADBC8;border-radius:12px;padding:12px 14px;color:#2B1418;text-decoration:none;font-weight:600;min-height:48px}
+a.mod:hover{background:#FFF3DC}
+.mod .go{color:#7A1A2C;font-size:15px;white-space:nowrap;font-weight:800}
+.mod.pdf{background:#FFF3DC;border-color:#E8C47A}
+.todo{opacity:.55;border-style:dashed}
+.todo .go{color:#B3261E}
+.bonus{background:#FFF8EC;border:2px solid #D4A64A}
+.dl{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#7A1A2C;color:#fff;text-decoration:none;font-weight:800;font-size:17px;padding:14px 20px;border-radius:12px;min-height:48px;border:0;cursor:pointer;font-family:inherit}
+.dl:hover{background:#5E1020}
+.dl[disabled]{opacity:.7;cursor:wait}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #D4A64A;outline-offset:3px}
+ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.wa{background:#1F9D55}.wa:hover{background:#17803F}
+.note{background:#FFF3DC;border:2px solid #E8C47A;border-radius:12px;padding:12px 14px;font-weight:700}
+.in{display:block;width:100%;margin-top:6px;padding:12px 14px;font:inherit;font-size:16px;border:1.5px solid #D9C6B0;border-radius:10px;background:#fff;color:#2B1418}
+.in:focus{outline:3px solid #D4A64A;border-color:#7A1A2C}
+.sj-err{color:#B42318;font-weight:700;margin:0}
+.sj-err:empty{display:none}
+.end{text-align:center;display:flex;flex-direction:column;gap:8px}
+.hand{font-family:'Great Vibes',cursive;font-size:40px;color:#7A1A2C}
+.sign{font-weight:800;letter-spacing:.04em}
+.small{font-size:14px;color:#6B5A50}
+</style>
+<script src="meta-pixel.js"></script>
+</head>
+<body>
+<main class="wrap">
+
+<div class="hero">
+<div style="font-size:40px">🎉</div>
+<h1>TERIMA KASIH KERANA MENDAFTAR!</h1>
+<p>Selamat datang ke Kursus Bisnes E-Kad Dari Rumah (Canva + AI), oleh Cara Mudah Bisnes Dari Rumah.</p>
+<div class="paid">✅ Pembayaran anda telah berjaya!</div>
+<p>Anda kini ada akses penuh, selamanya, kepada semua bahan kursus. Berikut ialah pautan akses anda.</p>
+<p style="font-weight:700;color:#E8C47A">📌 Simpan link halaman ini supaya anda tidak hilang akses kursus.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px">
+<a class="dl wa" id="sv-wa" href="#" target="_blank" rel="noopener">💬 Hantar Link ke WhatsApp Saya</a>
+<button type="button" class="dl" id="sv-cp">📋 Salin Link</button>
+</div>
+<p style="font-size:14px;opacity:.85;margin-top:6px">Tip: Dalam WhatsApp, pilih chat nama anda sendiri ("Message yourself") dan hantar.</p>
+<script>
+(function(){
+try{var RE=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,u=new URL(location.href),q=u.searchParams.get('pid');
+if(q&&RE.test(q)){localStorage.setItem('ekad_sijil_pid',q);}else{var s=localStorage.getItem('ekad_sijil_pid');if(s&&RE.test(s)){u.searchParams.set('pid',s);history.replaceState(null,'',u.toString());}}}catch(e){}
+var link=location.href.split('#')[0];
+document.getElementById('sv-wa').href='https://wa.me/?text='+encodeURIComponent('Link akses Kursus Bisnes E-Kad saya (simpan, jangan padam):\n'+link);
+document.getElementById('sv-cp').addEventListener('click',function(){var b=this,done=function(){b.textContent='✅ Link disalin';setTimeout(function(){b.textContent='📋 Salin Link';},2500);};
+if(navigator.clipboard){navigator.clipboard.writeText(link).then(done,function(){prompt('Salin link ini:',link);});}else{prompt('Salin link ini:',link);}});
+})();
+</script>
+</div>
+
+<section class="card">
+<h2>📚 1. MODUL KURSUS (VIDEO + NOTA)</h2>
+<p>Tekan setiap modul untuk buka video dan nota. Ikut turutan dari Modul 1.</p>
+<details class="m" open><summary>1️⃣ Modul 1: Kenal Bisnes E-Kad</summary><div class="vids"><span class="mod todo"><span>▶ Video Modul 1</span><span class="go">belum dipasang</span></span><span class="mod pdf todo"><span>📄 Nota Modul 1 (PDF)</span><span class="go">belum dipasang</span></span></div></details>
+<details class="m"><summary>2️⃣ Modul 2: Daftar Canva dan Kenal Skrin</summary><div class="vids"><span class="mod todo"><span>▶ Video Modul 2</span><span class="go">belum dipasang</span></span><span class="mod pdf todo"><span>📄 Nota Modul 2 (PDF)</span><span class="go">belum dipasang</span></span></div></details>
+<details class="m"><summary>3️⃣ Modul 3: Asas Design</summary><div class="vids"><span class="mod todo"><span>▶ Video Modul 3</span><span class="go">belum dipasang</span></span><span class="mod pdf todo"><span>📄 Nota Modul 3 (PDF)</span><span class="go">belum dipasang</span></span></div></details>
+<details class="m"><summary>4️⃣ Modul 4: Kad Kahwin Gambar</summary><div class="vids"><span class="mod todo"><span>▶ Video Modul 4</span><span class="go">belum dipasang</span></span><span class="mod pdf todo"><span>📄 Nota Modul 4 (PDF)</span><span class="go">belum dipasang</span></span></div></details>
+<details class="m"><summary>5️⃣ Modul 5: Kad Kahwin Video + Kad Kiraan Hari</summary><div class="vids"><span class="mod todo"><span>▶ Video Modul 5</span><span class="go">belum dipasang</span></span><span class="mod pdf todo"><span>📄 Nota Modul 5 (PDF)</span><span class="go">belum dipasang</span></span></div></details>
+<details class="m"><summary>6️⃣ Modul 6: Kad Laman Web + RSVP</summary><div class="vids"><span class="mod todo"><span>▶ Video Modul 6</span><span class="go">belum dipasang</span></span><span class="mod pdf todo"><span>📄 Nota Modul 6 (PDF)</span><span class="go">belum dipasang</span></span></div></details>
+<details class="m"><summary>7️⃣ Modul 7: AI untuk Ayat, Pantun dan Doa</summary><div class="vids"><span class="mod todo"><span>▶ Video Modul 7</span><span class="go">belum dipasang</span></span><span class="mod pdf todo"><span>📄 Nota Modul 7 (PDF)</span><span class="go">belum dipasang</span></span></div></details>
+<details class="m"><summary>8️⃣ Modul 8: Harga dan Pakej Majlis Penuh</summary><div class="vids"><span class="mod todo"><span>▶ Video Modul 8</span><span class="go">belum dipasang</span></span><span class="mod pdf todo"><span>📄 Nota Modul 8 (PDF)</span><span class="go">belum dipasang</span></span></div></details>
+<details class="m"><summary>9️⃣ Modul 9: Cari Pelanggan Pertama</summary><div class="vids"><span class="mod todo"><span>▶ Video Modul 9</span><span class="go">belum dipasang</span></span><span class="mod pdf todo"><span>📄 Nota Modul 9 (PDF)</span><span class="go">belum dipasang</span></span></div></details>
+<details class="m"><summary>🔟 Modul 10: Urus Tempahan</summary><div class="vids"><span class="mod todo"><span>▶ Video Modul 10</span><span class="go">belum dipasang</span></span><span class="mod pdf todo"><span>📄 Nota Modul 10 (PDF)</span><span class="go">belum dipasang</span></span></div></details>
+</section>
+
+<section class="card bonus">
+<h2>🎨 2. 30 TEMPLATE TEMA NUSANTARA</h2>
+<p>Buka di Canva, kemudian tekan <b>Use template</b> untuk dapat salinan anda sendiri. Tukar nama, tarikh dan tempat ikut pelanggan.</p>
+<span class="mod pdf todo"><span>🎨 Koleksi Songket (10 template)</span><span class="go">belum dipasang</span></span><span class="mod pdf todo"><span>🎨 Koleksi Batik Bunga Raya (10 template)</span><span class="go">belum dipasang</span></span><span class="mod pdf todo"><span>🎨 Koleksi Tulisan Jawi (10 template)</span><span class="go">belum dipasang</span></span>
+</section>
+
+<section class="card bonus">
+<h2>🎁 3. BONUS</h2>
+<p>Bahan tambahan untuk bantu anda mula terima tempahan.</p>
+<span class="mod pdf todo"><span>📄 Bonus 1: 50 Ayat Jemputan Sedia Guna (PDF)</span><span class="go">belum dipasang</span></span><span class="mod pdf todo"><span>📄 Bonus 2: 15 Skrip WhatsApp (PDF)</span><span class="go">belum dipasang</span></span><span class="mod pdf todo"><span>🧮 Bonus 3: Kalkulator Harga (Google Sheets)</span><span class="go">belum dipasang</span></span><span class="mod pdf todo"><span>🧮 Bonus 3: Kalkulator Harga (Excel)</span><span class="go">belum dipasang</span></span><span class="mod pdf todo"><span>📄 Bonus 4: Checklist Tempahan (PDF)</span><span class="go">belum dipasang</span></span><span class="mod pdf todo"><span>📚 Nota Lengkap Semua Modul (PDF)</span><span class="go">belum dipasang</span></span>
+</section>
+
+<section class="card">
+<h2>💡 PANDUAN PEMBELAJARAN</h2>
+<ul>
+<li>✅ Ikuti modul mengikut turutan, dari Modul 1.</li>
+<li>✅ Buka Canva di laptop atau komputer dan buat sama-sama ikut video.</li>
+<li>✅ Rujuk nota PDF untuk nama butang dan checklist.</li>
+<li>✅ Ulang tonton video bila perlu. Akses anda selamanya.</li>
+<li>✅ Belajar ikut masa dan keselesaan anda sendiri.</li>
+</ul>
+</section>
+
+<section class="card bonus">
+<h2>🎓 Sijil Penyertaan Digital Anda</h2>
+<div id="sj-ok" hidden>
+<p>Tahniah! Sijil anda sudah sedia. Tekan butang di bawah untuk muat turun dalam bentuk PDF.</p>
+<a class="dl" id="sj-dl" href="#" rel="noopener">📄 Muat Turun Sijil (PDF)</a>
+<p class="small">Nama pada sijil ikut nama yang diisi semasa pembayaran. Ejaan salah? WhatsApp kami di 010-311 5982 untuk pembetulan.</p>
+</div>
+<div id="sj-no">
+<p class="note">📌 Simpan (bookmark) halaman ini dulu sebelum tekan butang WhatsApp.</p>
+<p>Butang muat turun sijil hanya muncul pada telefon atau komputer yang anda guna semasa membuat bayaran, atau bila anda buka link dari emel pembelian. Jika anda buka dari peranti lain, tekan butang di bawah dan kami akan hantar sijil anda.</p>
+<a class="dl wa" href="https://wa.me/60103115982?text=Saya%20dah%20bayar%20Kursus%20Bisnes%20E-Kad%20%2B%20Sijil.%0ALink%20akses%20kursus%20saya%3A%20https%3A%2F%2Fakademicoe.info%2Fkursus-ekad-online%2Fakses-sijil-8eee96b2.html%0ANama%20penuh%20untuk%20sijil%3A%20" target="_blank" rel="noopener">💬 Hantar Nama Untuk Sijil</a>
+</div>
+</section>
+<script>
+(function(){
+  var RE=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,pid='';
+  try{pid=new URLSearchParams(location.search).get('pid')||localStorage.getItem('ekad_sijil_pid')||'';}catch(e){}
+  if(!RE.test(pid))return;
+  var api=window.EKAD_CHECKOUT_API||'';
+  var base=api?api.replace(/\/api\/ekad\/checkout$/,''):'https://akademicoe.pages.dev';
+  document.getElementById('sj-dl').href=base+'/api/ekad/sijil?pid='+encodeURIComponent(pid);
+  document.getElementById('sj-ok').hidden=false;document.getElementById('sj-no').hidden=true;
+})();
+</script>
+
+<section class="card">
+<h2>🤝 Perlukan bantuan?</h2>
+<p>Ada masalah akses atau soalan tentang kursus? WhatsApp kami di <a href="https://wa.me/60103115982" style="color:#1F9D55;font-weight:700">010-311 5982</a>.</p>
+</section>
+
+<div class="end">
+<p style="margin:0">Semoga ilmu ini bantu anda mula bisnes e-kad dari rumah.</p>
+<div class="hand">Selamat belajar!</div>
+<div class="sign">CARA MUDAH BISNES DARI RUMAH</div>
+<div class="small">Kursus Bisnes E-Kad Dari Rumah (Canva + AI)</div>
+</div>
+
+</main>
+</body>
+</html>
