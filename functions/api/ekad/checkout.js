@@ -1,7 +1,7 @@
 // POST /api/ekad/checkout
 // Kursus Bisnes E-Kad: cipta purchase CHIP untuk pakej yang dipilih dan pulangkan checkout_url.
 // Salinan checkout Sabun (functions/api/checkout.js) dengan konfigurasi e-kad.
-// Badan: { pkg, name, email, phone?, fbp?, fbc?, eid?, source_url? }
+// Badan: { pkg, name, email, phone?, fbp?, fbc?, eid?, aff?, source_url? }
 import {
   PRODUCTS, SITE, CHIP_API, UUID_RE, corsHeaders, json, normalizePhone, b64urlEncode, semakPurchase,
   bersihFb, dataPengguna, hantarMeta,
@@ -64,7 +64,9 @@ export async function onRequestPost({ request, env, waitUntil }) {
   const ip = request.headers.get('CF-Connecting-IP') || '';
   const fbp = bersihFb(body.fbp, 80);
   const fbc = bersihFb(body.fbc, 600);
-  const metadata = { pkg: body.pkg, ip, ua, ...(fbp ? { fbp } : {}), ...(fbc ? { fbc } : {}) };
+  // Kod affiliate dari link ?ref= (SalesMate baca purchase.metadata.aff untuk rekod komisen).
+  const aff = typeof body.aff === 'string' && /^[A-Za-z0-9]{3,20}$/.test(body.aff) ? body.aff.toUpperCase() : '';
+  const metadata = { pkg: body.pkg, ip, ua, ...(fbp ? { fbp } : {}), ...(fbc ? { fbc } : {}), ...(aff ? { aff } : {}) };
   // Token URL tetap bawa data asas (bawah 500 aksara) sebagai sandaran jika metadata tiada.
   const token = b64urlEncode({ p: body.pkg, i: ip, b: fbp, u: ua.slice(0, 100) });
 
@@ -103,7 +105,8 @@ export async function onRequestPost({ request, env, waitUntil }) {
     if (r.status === 400) {
       // Cuba sekali lagi tanpa metadata (data asas masih dalam token URL).
       console.log('chip_400_retry', (await r.text()).slice(0, 300));
-      delete payload.purchase.metadata;
+      // Kod affiliate kecil dan selamat: kekalkan supaya komisen masih direkod.
+      if (aff) payload.purchase.metadata = { aff }; else delete payload.purchase.metadata;
       r = await create();
     }
   } catch (e) {
