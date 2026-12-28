@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formula Untung Sebenar Jual Makanan — Kursus Kira Kos &amp; Harga Jual Makanan — RM99</title>
+<meta name="description" content="Kira kos &amp; harga jual makanan yang betul, guna kalkulator automatik Google Sheets. 10 modul video, 10 nota PDF, kalkulator dan 5 bonus untuk penjual makanan dari rumah. RM99 sahaja.">
+<meta property="og:title" content="Formula Untung Sebenar Jual Makanan — RM99 sahaja (asal RM399)">
+<meta property="og:description" content="10 modul video + 10 nota PDF + Kalkulator Kos &amp; Harga Jual Makanan + 5 bonus. Bayar &amp; terus dapat modul.">
+<meta property="og:image" content="https://akademicoe.info/kursus-kira-kos-makanan/img/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Playfair+Display:wght@700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--m:#0F2A1F;--m2:#17402F;--g:#F2B705;--g2:#FFD54A;--cream:#F8F6EE;--ink:#14231B;--soft:#EEF3E6}
+body{margin:0;font-family:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;font-size:17px}
+.wrap{max-width:1080px;margin:0 auto}
+.narrow{max-width:820px;margin:0 auto}
+section{padding:64px 20px}
+h1,h2,h3{margin:0;font-weight:800;line-height:1.15}
+h1,h2{font-family:'Playfair Display',Georgia,serif}
+h2{font-size:clamp(26px,4vw,36px)}
+.hand{font-family:'Great Vibes',cursive;font-weight:400}
+.maroon{background:var(--m);color:#fff}
+.white{background:#fff}
+.muted{color:#DCEBE2}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--g);color:var(--ink);text-decoration:none;font-weight:800;font-size:20px;padding:18px 30px;border-radius:14px;min-height:48px;border:0;font-family:inherit}
+.cta:hover{background:var(--g2)}
+.cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.white .cta,section:not(.maroon) .cta{background:var(--m);color:#fff}
+.white .cta:hover,section:not(.maroon) .cta:hover{background:var(--m2)}
+.row{display:flex;flex-wrap:wrap;gap:24px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.box{background:#fff;border:1px solid #D9E3D3;border-radius:16px;padding:20px}
+.price{background:var(--g);color:var(--ink);border-radius:24px;padding:28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.old{font-weight:700;font-size:30px;text-decoration:line-through;color:#5B4A16}
+.big{font-weight:800;font-size:84px;line-height:1;color:var(--m)}
+.save{background:var(--m);color:var(--g2);font-weight:800;padding:6px 14px;border-radius:999px;margin-top:6px}
+.mod{background:#fff;border:1px solid #D9E3D3;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.mod img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.mod div{padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.mod b{font-size:19px}
+.tag{font-weight:800;color:var(--m2);font-size:15px}
+.uniq{background:var(--soft);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:6px;border-left:6px solid var(--g)}
+.uniq b{font-size:20px;color:var(--m)}
+.item{display:flex;gap:14px;align-items:flex-start}
+.item svg{flex:none}
+details{background:#fff;border:1px solid #D9E3D3;border-radius:14px;padding:18px 20px}
+summary{font-weight:700;cursor:pointer}
+details p{margin:10px 0 0}
+.sticky{position:sticky;bottom:0;background:var(--m);padding:12px 16px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;z-index:10;border-top:3px solid var(--g)}
+.sticky .cta{font-size:17px;padding:12px 22px;background:var(--g);color:var(--ink)}
+.hero-vis{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;align-items:center}
+.hero-vis img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:22px;display:block;box-shadow:0 18px 40px rgba(0,0,0,.35);border:2px solid var(--g)}
+.hero-vis .price{margin-top:16px;width:100%;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.hero-vis .big{font-size:72px}
+.pic{width:100%;height:auto;display:block;border-radius:18px}
+.up{position:fixed;inset:0;background:rgba(15,42,31,.75);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.up.on{display:flex}
+.up-box{background:#fff;border-radius:22px;max-width:460px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:24px 22px;display:flex;flex-direction:column;gap:14px;text-align:center;position:relative}
+.up-box img{width:100%;height:auto;border-radius:12px;border:1px solid #D9E3D3}
+.up-x{position:absolute;top:8px;right:10px;background:none;border:0;font-size:28px;line-height:1;color:#4B5A52;cursor:pointer;padding:6px}
+.up-list{text-align:left;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:16px}
+.up .cta{background:var(--m);color:#fff}
+.up-yes{width:100%;flex-direction:column;gap:2px;font-size:18px}
+.up-yes small{font-weight:600;font-size:14px;opacity:.9}
+.up-no{color:var(--ink);font-weight:700;font-size:16px;padding:12px;text-decoration:underline}
+.up-step1{display:contents}
+.up-step2{display:none;flex-direction:column;gap:12px;text-align:left}
+.up.form .up-step1{display:none}.up.form .up-step2{display:flex}
+.up-pkg{background:var(--soft);border:2px solid var(--g);border-radius:12px;padding:12px 14px;font-weight:700}
+.up-step2 label{font-weight:700;font-size:15px;display:flex;flex-direction:column;gap:6px}
+.up-step2 label small{font-weight:600;color:#4B5A52}
+.up-step2 input{font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid #C7D5C0;border-radius:10px;min-height:48px;color:var(--ink)}
+.up-step2 input:focus{outline:3px solid var(--g);border-color:var(--m)}
+.up-err{color:#B3261E;font-weight:700;font-size:15px;min-height:1em;margin:0}
+.up-go{cursor:pointer;width:100%}
+.up-go[disabled]{opacity:.65;cursor:wait}
+.up-back{background:none;border:0;color:var(--ink);font-weight:700;text-decoration:underline;cursor:pointer;padding:8px;font-size:15px}
+.up-note{font-size:13px;color:#4B5A52;margin:0;text-align:center}
+@media (max-width:600px){.big{font-size:68px}section{padding:48px 18px}.hero-vis .big{font-size:60px}}
+</style>
+<!-- Meta Pixel: konfigurasi Pixel ID dalam meta-pixel.js -->
+<script src="meta-pixel.js"></script>
+<script>window.kkPixel&&kkPixel.viewContent();</script>
+</head>
+<body>
+
+<section class="maroon" style="padding-top:56px;padding-bottom:72px">
+<div class="wrap row" style="gap:40px;align-items:center">
+<div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<div style="align-self:flex-start;background:var(--m2);border:1px solid var(--g);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600">Kursus online untuk penjual makanan dari rumah</div>
+<h1 style="font-size:clamp(32px,5vw,48px)">Formula Untung Sebenar Jual Makanan</h1>
+<p style="margin:0;font-size:21px;font-weight:700;color:var(--g2)">Kira kos &amp; harga jual yang betul, guna kalkulator automatik.</p>
+<p class="muted" style="margin:0;font-size:19px">10 modul video langkah demi langkah untuk penjual makanan dari rumah: kuih, nasi lemak, air balang dan macam-macam lagi. Isi kotak kuning, kalkulator terus kira kos seunit, harga jual dan untung anda.</p>
+<div class="row" style="gap:16px;align-items:center">
+<a class="cta" href="#beli" data-buy>Beli Sekarang — RM99</a>
+<span class="muted" style="font-size:15px">Bayar &amp; terus dapat modul</span>
+</div>
+</div>
+<div class="hero-vis">
+<img src="img/hero.jpg" alt="Dashboard Kalkulator Kos dan Harga Jual Makanan dalam Google Sheets: Karipap Kentang untung nipis, Nasi Lemak Bungkus rugi, Air Sirap Bandung untung sihat" width="1600" height="900" fetchpriority="high">
+<div class="price">
+<div style="font-weight:800;font-size:18px">Harga khas</div>
+<div class="old">RM399</div>
+<div class="big">RM99</div>
+<div style="font-weight:800;font-size:20px">sahaja</div>
+<div class="save">Jimat RM300</div>
+<div style="font-weight:700;font-size:17px;margin-top:10px">Tak pandai komputer pun boleh ikut.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="narrow" style="display:flex;flex-direction:column;gap:20px">
+<h2>Pernah rasa macam ni?</h2>
+<div class="grid">
+<div class="box">Tempahan banyak, setiap pagi bangun awal masak dan bungkus, tapi hujung bulan duit macam tak ada.</div>
+<div class="box">Letak harga ikut agak-agak, atau ikut harga orang lain.</div>
+<div class="box">Harga minyak, tepung dan telur naik, tapi tak tahu patut naik harga berapa.</div>
+<div class="box">Nak masuk GrabFood atau foodpanda, tapi risau komisen makan untung.</div>
+<div class="box">Buat promosi, makin laku makin penat, tapi untung tak nampak.</div>
+</div>
+<div class="uniq" style="margin-top:8px">
+<b>Contoh Kak Yah (dari Modul 1)</b>
+<span>Kak Yah jual nasi lemak RM1.80 sebungkus. Kos bahan 88 sen, jadi dia rasa untung 92 sen. Bila dikira bungkusan 30 sen, gas dan elektrik 10 sen, bahan rosak 4 sen dan upah dia sendiri 53 sen, kos sebenar jadi RM1.85. Setiap bungkus rugi 5 sen. Bukan sebab nasi lemak dia tak sedap, tapi sebab harga tak dikira dengan betul.</span>
+<span style="font-size:14px;font-style:italic;color:#4B5A52">Angka contoh sahaja.</span>
+</div>
+<p style="margin:0;font-size:20px;font-weight:700;color:var(--m)">Kursus ni ajar kira semua kos tu langkah demi langkah guna Google Sheets yang percuma, sampai anda tahu harga yang betul-betul untung untuk setiap menu.</p>
+</div>
+</section>
+
+<section class="white">
+<div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+<div><div class="hand" style="font-size:40px;color:var(--m2)">Apa yang anda belajar</div><h2>10 modul, dari kosong sampai harga yang untung</h2></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px">
+<div class="mod"><img src="img/modul1.webp" alt="Muka depan video Modul 1" width="640" height="360" loading="lazy"><div><span class="tag">Modul 1</span><b>Kenapa Ramai Rugi</b><span>6 kos yang selalu terlepas bila jual makanan dari rumah.</span></div></div>
+<div class="mod"><img src="img/modul2.webp" alt="Muka depan video Modul 2" width="640" height="360" loading="lazy"><div><span class="tag">Modul 2</span><b>Setup Google Sheets Dari Kosong</b><span>Buat akaun Google, kenal skrin Sheets, dan salin kalkulator jadi milik anda.</span></div></div>
+<div class="mod"><img src="img/modul3.webp" alt="Muka depan video Modul 3" width="640" height="360" loading="lazy"><div><span class="tag">Modul 3</span><b>Kos Bahan Ikut Resepi</b><span>Tukar harga sekilo atau sebotol kepada harga segram, dan kira kos bahan sebiji.</span></div></div>
+<div class="mod"><img src="img/modul4.webp" alt="Muka depan video Modul 4" width="640" height="360" loading="lazy"><div><span class="tag">Modul 4</span><b>Kos Tersembunyi</b><span>Bungkusan, gas, elektrik dan bahan rosak yang tak masuk resepi.</span></div></div>
+<div class="mod"><img src="img/modul5.webp" alt="Muka depan video Modul 5" width="640" height="360" loading="lazy"><div><span class="tag">Modul 5</span><b>Bayar Diri Sendiri</b><span>Masukkan upah masa dan tenaga anda dalam kos, supaya anda tak kerja percuma.</span></div></div>
+<div class="mod"><img src="img/modul6.webp" alt="Muka depan video Modul 6" width="640" height="360" loading="lazy"><div><span class="tag">Modul 6</span><b>Harga Jual</b><span>Harga cadangan automatik, beza markup dan margin, dan maksud status RUGI, NIPIS dan SIHAT.</span></div></div>
+<div class="mod"><img src="img/modul7.webp" alt="Muka depan video Modul 7" width="640" height="360" loading="lazy"><div><span class="tag">Modul 7</span><b>Harga Platform Delivery &amp; Pukal</b><span>Harga khas untuk GrabFood, foodpanda dan tempahan kenduri, termasuk bila perlu minta deposit.</span></div></div>
+<div class="mod"><img src="img/modul8.webp" alt="Muka depan video Modul 8" width="640" height="360" loading="lazy"><div><span class="tag">Modul 8</span><b>Pakej &amp; Promosi Tanpa Rugi</b><span>Semak pakej, diskaun dan "beli 10 percuma 1" sebelum umum.</span></div></div>
+<div class="mod"><img src="img/modul9.webp" alt="Muka depan video Modul 9" width="640" height="360" loading="lazy"><div><span class="tag">Modul 9</span><b>Titik Pulang Modal</b><span>Berapa biji perlu jual untuk dapat balik duit kuali, khemah dan sewa tapak.</span></div></div>
+<div class="mod"><img src="img/modul10.webp" alt="Muka depan video Modul 10" width="640" height="360" loading="lazy"><div><span class="tag">Modul 10</span><b>Bila Harga Bahan Naik</b><span>Kemas kini harga dalam satu kotak, pilih cara jaga untung, dan beritahu pelanggan dengan baik.</span></div></div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:18px;margin-top:20px">
+<h2 style="font-size:30px">3 perkara yang jarang diajar</h2>
+<div class="grid">
+<div class="uniq"><b>Upah anda masuk dalam harga</b><span>Untung yang anda nampak bukan gaji anda yang menyamar.</span></div>
+<div class="uniq"><b>Harga ikut cara jual</b><span>Satu menu, tiga harga: jual sendiri, platform delivery dan tempahan pukal.</span></div>
+<div class="uniq"><b>Promosi yang disemak dulu</b><span>Harga promosi tak pernah jatuh bawah kos seunit.</span></div>
+</div>
+</div>
+
+<div class="box" style="border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px;margin-top:20px;border:2px solid var(--g)">
+<h2 style="font-size:30px">Kalkulator Kos &amp; Harga Jual Makanan</h2>
+<p style="margin:0">Google Sheets dengan 4 tab: Senarai Bahan, Resepi, Harga Jual dan Dashboard. Anda cuma isi kotak kuning, kalkulator tunjuk:</p>
+<div>✓ Kos seunit sebenar, termasuk bungkusan, gas dan upah</div>
+<div>✓ Harga jual cadangan</div>
+<div>✓ Harga untuk GrabFood, foodpanda dan pukal</div>
+<div>✓ Status setiap menu: RUGI, NIPIS atau SIHAT</div>
+<div>✓ Berapa biji perlu jual untuk capai sasaran untung sebulan</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap row">
+<div class="box" style="flex:1 1 420px;min-width:0;border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:16px">
+<h3 style="font-size:24px">Setiap modul disertakan</h3>
+<div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#17402F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg><div><b>Video langkah demi langkah</b><br>Skrin Google Sheets sebenar, dengan anak panah tunjuk kotak yang perlu diisi.</div></div>
+<div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#17402F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><div><b>Nota PDF</b><br>Ringkasan setiap modul untuk rujukan, dan Nota Lengkap semua modul dalam satu fail.</div></div>
+<div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#17402F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18M5 11a7 7 0 0 0 14 0M12 4v3M8 5l1 2M16 5l-1 2"/></svg><div><b>Contoh menu sebenar</b><br>Karipap Kentang, Nasi Lemak Bungkus dan Air Sirap Bandung.</div></div>
+<div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#17402F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><div><b>Tugasan</b><br>Modul 3 hingga 10 ada tugasan untuk terus guna pada menu anda sendiri.</div></div>
+<div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#17402F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><div><b>Percuma untuk guna</b><br>Google Sheets dan akaun Gmail sudah cukup.</div></div>
+</div>
+<div style="flex:1 1 420px;min-width:0;background:var(--soft);border:2px solid var(--g);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:16px">
+<h3 style="font-size:24px">Bonus percuma untuk anda</h3>
+<div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F2A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><div><b>1. Costing 30 Menu Popular</b><br>Kuih, nasi, mee, kek dan air, dengan harga bahan contoh bertarikh. Tukar ikut harga kedai anda.</div></div>
+<div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F2A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h8"/></svg><div><b>2. Kalkulator Pakej Raya</b><br>Kira harga pakej, deposit dan baki untuk tempahan musim perayaan.</div></div>
+<div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F2A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><div><b>3. Rekod Jualan Harian (Google Sheets)</b><br>Catat jualan dan tengok untung sebenar setiap hari.</div></div>
+<div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F2A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><div><b>4. 15 Skrip WhatsApp</b><br>Dari jawab pertanyaan sampai umum harga baru.</div></div>
+<div class="item"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F2A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg><div><b>5. Template Poster Harga Baru</b><br>Saiz post dan saiz status WhatsApp, tukar teks dan terus kongsi.</div></div>
+</div>
+</div>
+</section>
+
+<section class="white">
+<div class="wrap row" style="gap:32px">
+<div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<h2 style="font-size:30px">Kursus ni sesuai untuk</h2>
+<div>✓ Peniaga kuih, nasi lemak, lauk atau air balang dari rumah</div>
+<div>✓ Yang baru nak mula jual dan nak letak harga betul dari hari pertama</div>
+<div>✓ Yang dah lama jual tapi tak pasti untung sebenar berapa</div>
+<div>✓ Yang nak masuk GrabFood, foodpanda atau terima tempahan kenduri</div>
+<div style="font-weight:700;color:var(--m)">Tak perlu pandai komputer. Mula dari buat akaun Google.</div>
+</div>
+<div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<h2 style="font-size:30px">100% online, ikut masa anda</h2>
+<div>✓ Video boleh ulang tonton bila-bila masa</div>
+<div>✓ Belajar ikut masa sendiri</div>
+<div>✓ Nota PDF untuk rujukan</div>
+<div>✓ Kalkulator jadi milik anda, guna selamanya</div>
+<div>✓ Terus dapat modul selepas bayaran</div>
+</div>
+</div>
+</section>
+
+<section class="maroon" style="padding:72px 20px" id="beli">
+<div style="max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center">
+<h2>Semua ini dalam satu pakej</h2>
+<div class="muted" style="font-size:18px">10 modul video, 10 nota PDF, Kalkulator Kos &amp; Harga Jual Makanan dan 5 bonus</div>
+<div class="price" style="padding:20px 40px">
+<div style="font-weight:800">Harga khas</div>
+<div class="old" style="font-size:28px">RM399</div>
+<div class="big" style="font-size:72px">RM99</div>
+<div style="font-weight:800">sahaja, jimat RM300</div>
+</div>
+<a class="cta" href="#beli" data-buy>Saya Nak Beli Sekarang</a>
+<div class="muted" style="font-size:15px">Tekan butang, bayar online (FPX atau DuitNow QR), terus dapat modul</div>
+</div>
+</section>
+
+<section>
+<div class="narrow" style="display:flex;flex-direction:column;gap:14px">
+<h2 style="font-size:30px;margin-bottom:8px">Soalan lazim</h2>
+<details><summary>Saya tak pernah guna Google Sheets. Boleh ikut ke?</summary><p>Boleh. Modul 2 mula dari buat akaun Google dan buka Sheets. Lepas tu anda cuma isi kotak kuning.</p></details>
+<details><summary>Perlu beli software ke?</summary><p>Tak perlu. Google Sheets percuma, cukup dengan akaun Gmail.</p></details>
+<details><summary>Perlu laptop ke?</summary><p>Video tunjuk Google Sheets di laptop, jadi laptop atau komputer paling senang untuk ikut langkah demi langkah. App Google Sheets di phone pun boleh buka kalkulator, tapi susun atur skrin berbeza dari video.</p></details>
+<details><summary>Menu saya bukan karipap. Boleh guna?</summary><p>Boleh. Kalkulator untuk apa-apa menu yang ada resepi: kuih, nasi, lauk, kek atau air. Contoh dalam video ialah karipap, nasi lemak dan air bandung.</p></details>
+<details><summary>Berapa komisen GrabFood dan foodpanda?</summary><p>Kalkulator guna 30% sebagai contoh sahaja. Kadar sebenar ikut akaun merchant anda, dan Modul 7 tunjuk cara isi kadar sendiri.</p></details>
+<details><summary>Kursus ni jamin saya untung ke?</summary><p>Tak ada jaminan. Kursus ni ajar kira kos dan harga dengan betul, supaya anda tahu menu mana untung dan mana rugi. Hasil bergantung pada jualan anda.</p></details>
+<details><summary>Bila boleh mula belajar?</summary><p>Terus selepas bayaran.</p></details>
+<details><summary>Apa yang saya dapat lepas bayar?</summary><p>Pautan 10 modul video, 10 nota PDF dan Nota Lengkap, Kalkulator Kos &amp; Harga Jual Makanan, dan 5 bonus: costing 30 menu, kalkulator pakej raya, rekod jualan harian, 15 skrip WhatsApp dan template poster harga baru.</p></details>
+<details><summary>Macam mana nak beli?</summary><p>Tekan Beli Sekarang dan bayar melalui FPX atau DuitNow QR. Lepas bayaran berjaya, anda terus dibawa ke halaman akses, dan link akses juga dihantar ke email.</p></details>
+<details><summary>Ada sijil ke?</summary><p>Ada. Anda boleh tambah Sijil Penyertaan Digital dengan nama penuh anda: RM129 untuk kursus + sijil.</p></details>
+</div>
+</section>
+
+<section style="padding:72px 20px 96px;background:var(--soft)">
+<div style="max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center">
+<div class="hand" style="font-size:52px;color:var(--m)">Mulakan sekarang.</div>
+<p style="margin:0;font-size:19px">Setiap harga patut ada kiraan, bukan agak-agak. Hari ni anda boleh mula kira menu pertama anda, dari rumah, guna kalkulator automatik.</p>
+<a class="cta" href="#beli" data-buy>Beli Sekarang — RM99</a>
+</div>
+</section>
+
+<footer style="padding:24px 20px 32px;text-align:center;font-size:14px;color:#4B5A52">
+Cara Mudah Bisnes Dari Rumah · dikendalikan oleh MULTIRICH RESOURCES · <a href="privasi.html" style="color:#4B5A52">Notis Privasi</a>
+</footer>
+
+<div class="sticky">
+<span style="color:#fff;font-weight:700"><s style="color:#B9CFC3">RM399</s> RM99 sahaja</span>
+<a class="cta" href="#beli" data-buy>Beli Sekarang</a>
+</div>
+
+<div class="up" id="upsell" role="dialog" aria-modal="true" aria-labelledby="up-t">
+<div class="up-box">
+<button class="up-x" type="button" aria-label="Tutup" data-close>&times;</button>
+<div class="up-step1">
+<div class="hand" style="font-size:36px;color:var(--m2)">Tunggu kejap!</div>
+<h3 id="up-t" style="font-size:24px">Nak tambah Sijil Penyertaan Digital?</h3>
+<img src="img/sijil-contoh.jpg" alt="Contoh Sijil Penyertaan kursus Formula Untung Sebenar Jual Makanan" width="960" height="640" loading="lazy">
+<ul class="up-list">
+<li>✓ Sijil dengan nama penuh anda</li>
+<li>✓ Sesuai untuk portfolio atau tunjuk pada pelanggan</li>
+<li>✓ Tambah <b>RM30 je</b> dari harga kursus</li>
+</ul>
+<a class="cta up-yes" href="#beli" data-checkout="kirakos-sijil-rm129" data-value="129" data-name="Formula Untung Sebenar Jual Makanan + Sijil Digital">Ya, nak kursus + sijil — RM129<small>Kursus penuh + Sijil Penyertaan Digital</small></a>
+<a class="up-no" href="#beli" data-checkout="kirakos-online-rm99" data-value="99" data-name="Formula Untung Sebenar Jual Makanan">Tak apa, kursus je — RM99</a>
+</div>
+<form class="up-step2" id="up-form" novalidate>
+<h3 style="font-size:22px;text-align:center">Isi maklumat anda</h3>
+<div class="up-pkg" id="up-pkg"></div>
+<label>Nama penuh<small id="up-name-hint">Nama ini dicetak pada sijil. Pastikan ejaan betul.</small>
+<input type="text" name="name" autocomplete="name" required minlength="3" maxlength="120"></label>
+<label>Email<small>Resit dan link akses dihantar ke email ini.</small>
+<input type="email" name="email" autocomplete="email" inputmode="email" required maxlength="254"></label>
+<label>No. telefon <small>(pilihan)</small>
+<input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="cth. 012-345 6789"></label>
+<p class="up-err" id="up-err" role="alert"></p>
+<button type="submit" class="cta up-go" id="up-go">Teruskan ke Pembayaran</button>
+<button type="button" class="up-back" id="up-back">← Tukar pakej</button>
+<p class="up-note">Pembayaran selamat melalui CHIP (FPX atau DuitNow QR). Dengan meneruskan, anda bersetuju maklumat anda diproses untuk pembayaran dan pengukuran iklan seperti dalam <a href="privasi.html" target="_blank" rel="noopener">Notis Privasi</a>.</p>
+</form>
+</div>
+</div>
+
+<script>
+(function(){
+var up=document.getElementById('upsell'),last;
+function open(e){e.preventDefault();last=this;up.classList.add('on');document.body.style.overflow='hidden';up.querySelector('.up-yes').focus();}
+function close(){up.classList.remove('on');up.classList.remove('form');document.body.style.overflow='';if(last)last.focus();}
+document.querySelectorAll('a[data-buy]').forEach(function(a){a.addEventListener('click',open);});
+up.addEventListener('click',function(e){if(e.target===up||e.target.hasAttribute('data-close'))close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&up.classList.contains('on'))close();});
+/* Langkah 2: borang maklumat, kemudian checkout melalui server (/api/kirakos/checkout). */
+var form=document.getElementById('up-form'),err=document.getElementById('up-err'),go=document.getElementById('up-go'),pick=null;
+var WA='https://wa.me/60103115982?text='+encodeURIComponent('Saya nak beli kursus Formula Untung Sebenar Jual Makanan.');
+var MSG={bad_name:'Sila isi nama penuh.',bad_email:'Sila isi email yang sah.',bad_phone:'No. telefon tidak sah. Contoh: 012-345 6789.',
+  retry:'Ada gangguan sambungan. Tiada bayaran dibuat. Sila tekan butang di bawah untuk cuba semula.',
+  down:'Sistem pembayaran sedang diselenggara. Tiada bayaran dibuat. Sila WhatsApp kami di 010-311 5982 untuk beli.'};
+function cookie(n){var m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):'';}
+function fbc(){if(window.kkPixel)return kkPixel.fbc();var c=cookie('_fbc');if(c)return c;var id=new URLSearchParams(location.search).get('fbclid');return id?'fb.1.'+Date.now()+'.'+id:'';}
+var eid='';
+/* Affiliate: simpan kod dari link ?ref= selama 30 hari (link affiliate terakhir dikira), hantar bersama checkout. */
+function affCode(){try{var r=new URLSearchParams(location.search).get('ref');
+  if(r&&/^[A-Za-z0-9]{3,20}$/.test(r))localStorage.setItem('mr_aff',JSON.stringify({c:r.toUpperCase(),t:Date.now()}));
+  var v=JSON.parse(localStorage.getItem('mr_aff')||'null');if(v&&v.c&&Date.now()-v.t<30*864e5)return v.c;}catch(e){}return '';}
+var aff=affCode();
+function reset(label){go.disabled=false;go.textContent=label||'Teruskan ke Pembayaran';}
+document.querySelectorAll('a[data-checkout]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    e.preventDefault();pick=a;err.textContent='';reset();
+    document.getElementById('up-pkg').textContent=a.dataset.name+' — RM'+a.dataset.value;
+    document.getElementById('up-name-hint').style.display=a.dataset.value==='129'?'':'none';
+    up.classList.add('form');form.elements.name.focus();
+  });
+});
+document.getElementById('up-back').addEventListener('click',function(){up.classList.remove('form');err.textContent='';});
+function goPay(url){
+  if(window.kkPixel)kkPixel.initiateCheckout(pick.dataset.checkout,Number(pick.dataset.value),pick.dataset.name,eid);
+  setTimeout(function(){location.href=url;},typeof window.fbq==='function'?300:0);
+}
+function down(){err.innerHTML='';var t=document.createTextNode(MSG.down+' ');var a=document.createElement('a');a.href=WA;a.target='_blank';a.rel='noopener';a.textContent='WhatsApp kami';err.appendChild(t);err.appendChild(a);reset();}
+form.addEventListener('submit',function(e){
+  e.preventDefault();if(!pick||go.disabled)return;
+  var f=form.elements,name=f.name.value.trim(),email=f.email.value.trim(),phone=f.phone.value.trim();
+  if(name.length<3){err.textContent=MSG.bad_name;f.name.focus();return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err.textContent=MSG.bad_email;f.email.focus();return;}
+  err.textContent='';go.disabled=true;go.textContent='Sedang ke pembayaran…';
+  var api=window.KIRAKOS_CHECKOUT_API;
+  eid=window.kkPixel?kkPixel.eventId('ic'):'';
+  if(!api){down();return;}
+  var ctrl=window.AbortController?new AbortController():null,timer=setTimeout(function(){if(ctrl)ctrl.abort();},15000);
+  fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl?ctrl.signal:undefined,
+    body:JSON.stringify({pkg:pick.dataset.checkout,name:name,email:email,phone:phone,fbp:cookie('_fbp'),fbc:fbc(),eid:eid,aff:aff})})
+  .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {s:r.status,d:d||{}};});})
+  .then(function(x){
+    clearTimeout(timer);
+    if(x.s===200&&x.d.checkout_url){
+      /* ID pembelian: halaman akses guna untuk sijil (RM129) atau naik taraf sijil RM30 (RM99). */
+      if(x.d.id&&pick.dataset.value==='129'){try{localStorage.setItem('kirakos_sijil_pid',x.d.id);}catch(e){}}
+      if(x.d.id&&pick.dataset.value==='99'){try{localStorage.setItem('kirakos_pid',x.d.id);}catch(e){}}
+      goPay(x.d.checkout_url);}
+    else if(x.s===400&&MSG[x.d.error]){err.textContent=MSG[x.d.error];reset();}
+    else if((x.d.error==='not_configured'||x.d.error==='chip_rejected')&&/\.akademicoe\.pages\.dev$/.test(location.hostname)){
+      err.textContent='[PREVIEW] '+JSON.stringify(x.d);reset();}
+    else if(x.d.error==='not_configured'||x.d.error==='chip_rejected'){down();}
+    else{err.textContent=MSG.retry;reset('Cuba Semula');}
+  })
+  .catch(function(){clearTimeout(timer);err.textContent=MSG.retry;reset('Cuba Semula');});
+});
+})();
+</script>
+</body>
+</html>
