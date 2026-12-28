@@ -1,7 +1,7 @@
 /* ===== Meta Pixel: Formula Untung Sebenar Jual Makanan =====
    KONFIGURASI: Pixel ID (Dataset ID) dari Meta Events Manager. Bukan rahsia.
    Kosongkan nilai ini untuk mematikan Pixel sepenuhnya. */
-window.META_PIXEL_ID = ''; /* BELUM ADA: isi ID dataset kursus ini bila dicipta (sama dengan lib/kirakos.js) */
+window.META_PIXEL_ID = '1985733272389019'; /* Dataset: Formula Untung Sebenar Jual Makanan */
 
 /* KONFIGURASI: alamat server checkout (Cloudflare Pages Function).
    Kosongkan untuk guna payment link CHIP terus (jualan tidak direkod sebagai Purchase). */
