@@ -65,7 +65,7 @@ h2{font-size:clamp(28px,4.2vw,40px)}
 .slot b{font-size:19px}
 .slot .ic{font-size:34px}
 /* modules */
-.mods{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.mods{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
 .mod{background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;border:1px solid #E6EAF3;box-shadow:0 6px 18px rgba(18,30,62,.06);transition:transform .15s}
 .mod:hover{transform:translateY(-3px)}
 .mod img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
@@ -73,7 +73,7 @@ h2{font-size:clamp(28px,4.2vw,40px)}
 .mod b{font-size:19px}
 .tag{align-self:flex-start;font-weight:800;color:#fff;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--c,#F2C05C)}
 /* includes & bonus */
-.inc{background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:16px;border:1px solid #E6EAF3}
+.inc{align-self:flex-start;background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:16px;border:1px solid #E6EAF3}
 .item{display:flex;gap:14px;align-items:flex-start}
 .item .e{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px}
 .bonuswrap{background:linear-gradient(160deg,#FFF3D6,#FFE7EC);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px;border:2px dashed #F2B43C;position:relative}
@@ -233,10 +233,10 @@ details p{margin:10px 0 0}
 
 <section>
 <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
-<div class="center"><h2>Kursus ni sesuai untuk</h2></div>
+<div class="center"><div class="kicker">Siapa yang patut ambil</div><h2>Kursus ni sesuai untuk</h2></div>
 <div class="who">
-<div class="whoc"><span>👩‍👧</span>Ibu yang nak lebih masa dengan anak, dan kurang masa dengan kerja remeh</div>
-<div class="whoc"><span>👨‍👩‍👦</span>Bapa yang nak urusan rumah lebih teratur</div>
+<div class="whoc"><span>👩</span>Ibu yang nak lebih masa dengan anak, dan kurang masa dengan kerja remeh</div>
+<div class="whoc"><span>👨</span>Bapa yang nak urusan rumah lebih teratur</div>
 <div class="whoc"><span>💼</span>Pekerja yang balik rumah dah penat, tapi urusan rumah masih menunggu</div>
 <div class="whoc"><span>👵</span>Warga emas yang nak belajar AI tanpa rasa malu bertanya</div>
 </div>
@@ -258,7 +258,7 @@ details p{margin:10px 0 0}
 
 <section class="offer" id="beli">
 <div style="display:flex;flex-direction:column;gap:22px">
-<div class="center"><div class="kicker" style="color:var(--g)">Semua dalam satu pakej</div><h2>Semua ini dalam satu pakej</h2></div>
+<div class="center"><div class="kicker" style="color:var(--g)">Tawaran hari ini</div><h2>Semua ini dalam satu pakej</h2></div>
 <div class="offerbox">
 <div class="tick">10 modul video</div>
 <div class="tick">Nota PDF setiap modul, dan Nota Lengkap</div>
