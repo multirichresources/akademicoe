@@ -48,6 +48,27 @@ ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px
 .hand{font-family:'Great Vibes',cursive;font-size:40px;color:#1E2F5E}
 .sign{font-weight:800;letter-spacing:.04em}
 .small{font-size:14px;color:#4F5B75}
+details.lesson{background:#fff;border:1px solid #D6DEEC;border-radius:14px;overflow:hidden}
+details.lesson summary{list-style:none;display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer;font-weight:800;min-height:52px}
+details.lesson summary::-webkit-details-marker{display:none}
+details.lesson .num{flex:none;width:32px;height:32px;border-radius:50%;background:#121E3E;color:#F2C05C;display:grid;place-items:center;font-weight:800;font-size:15px}
+details.lesson .tt{flex:1;line-height:1.35}
+details.lesson .chk{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #C5D0E4}
+details.lesson.is-done .chk{background:#2EC4A6;border-color:#2EC4A6}
+details.lesson.is-done .chk::after{content:"✓";display:grid;place-items:center;height:100%;font-weight:900;font-size:14px;color:#fff}
+details.lesson.is-done{border-color:#2EC4A6}
+.lbody{display:flex;flex-direction:column;gap:10px;padding:0 12px 12px}
+.vid{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid.soon img{width:100%;height:100%;object-fit:cover;opacity:.5}
+.vid.soon span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;text-shadow:0 2px 8px #000}
+label.done{display:flex;gap:10px;align-items:center;padding:12px 14px;font-weight:700;cursor:pointer;background:#EAF0FA;border-radius:12px;min-height:48px}
+label.done input{width:22px;height:22px;accent-color:#2EC4A6;flex:none}
+.progress{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:6px;font-weight:700;font-size:15px}
+.progress .bar{width:min(100%,300px);height:12px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}
+.progress .bar i{display:block;height:100%;width:0;background:#F2C05C;transition:width .3s}
+.locked{background:#EAF0FA;border:2px dashed #C5D0E4;border-radius:12px;padding:14px;font-weight:700;text-align:center}
+.locked b{color:#121E3E}
 </style>
 <script src="meta-pixel.js"></script>
 </head>
@@ -66,6 +87,7 @@ ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px
 <button type="button" class="dl" id="sv-cp">📋 Salin Link</button>
 </div>
 <p style="font-size:14px;opacity:.85;margin-top:6px">Tip: Dalam WhatsApp, pilih chat nama anda sendiri ("Message yourself") dan hantar.</p>
+<div class="progress"><div class="bar"><i id="bar"></i></div><span id="ptext">0 daripada 10 modul selesai</span></div>
 <script>
 (function(){
 try{var RE=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,u=new URL(location.href),q=u.searchParams.get('pid');
@@ -80,17 +102,57 @@ if(navigator.clipboard){navigator.clipboard.writeText(link).then(done,function()
 
 <section class="card">
 <h2>📚 1. MODUL KURSUS (VIDEO + NOTA)</h2>
-<p>Tekan setiap modul untuk buka video dan nota. Ikut turutan dari Modul 1.</p>
-<details class="m" open><summary>1️⃣ Modul 1: Kenal AI, dan Daftar dari Kosong</summary><div class="vids"><div class="mod todo"><span>▶ Video Modul 1</span><span class="go">Belum ada link</span></div><div class="mod pdf todo"><span>📄 Nota Modul 1 (PDF)</span><span class="go">Belum ada link</span></div></div></details>
-<details class="m"><summary>2️⃣ Modul 2: Cara Beri Arahan kepada AI</summary><div class="vids"><div class="mod todo"><span>▶ Video Modul 2</span><span class="go">Belum ada link</span></div><div class="mod pdf todo"><span>📄 Nota Modul 2 (PDF)</span><span class="go">Belum ada link</span></div></div></details>
-<details class="m"><summary>3️⃣ Modul 3: Setup Pembantu Anda, Sekali Sahaja</summary><div class="vids"><div class="mod todo"><span>▶ Video Modul 3</span><span class="go">Belum ada link</span></div><div class="mod pdf todo"><span>📄 Nota Modul 3 (PDF)</span><span class="go">Belum ada link</span></div></div></details>
-<details class="m"><summary>4️⃣ Modul 4: Tulis Surat dan E-mel dalam Beberapa Saat</summary><div class="vids"><div class="mod todo"><span>▶ Video Modul 4</span><span class="go">Belum ada link</span></div><div class="mod pdf todo"><span>📄 Nota Modul 4 (PDF)</span><span class="go">Belum ada link</span></div></div></details>
-<details class="m"><summary>5️⃣ Modul 5: Urus Duit Rumah dengan Bantuan AI</summary><div class="vids"><div class="mod todo"><span>▶ Video Modul 5</span><span class="go">Belum ada link</span></div><div class="mod pdf todo"><span>📄 Nota Modul 5 (PDF)</span><span class="go">Belum ada link</span></div></div></details>
-<details class="m"><summary>6️⃣ Modul 6: Dapur Jadi Lebih Mudah dengan AI</summary><div class="vids"><div class="mod todo"><span>▶ Video Modul 6</span><span class="go">Belum ada link</span></div><div class="mod pdf todo"><span>📄 Nota Modul 6 (PDF)</span><span class="go">Belum ada link</span></div></div></details>
-<details class="m"><summary>7️⃣ Modul 7: AI untuk Urusan Keluarga dan Anak</summary><div class="vids"><div class="mod todo"><span>▶ Video Modul 7</span><span class="go">Belum ada link</span></div><div class="mod pdf todo"><span>📄 Nota Modul 7 (PDF)</span><span class="go">Belum ada link</span></div></div></details>
-<details class="m"><summary>8️⃣ Modul 8: Guna AI untuk WhatsApp</summary><div class="vids"><div class="mod todo"><span>▶ Video Modul 8</span><span class="go">Belum ada link</span></div><div class="mod pdf todo"><span>📄 Nota Modul 8 (PDF)</span><span class="go">Belum ada link</span></div></div></details>
-<details class="m"><summary>9️⃣ Modul 9: Baca dan Semak dengan Bantuan AI</summary><div class="vids"><div class="mod todo"><span>▶ Video Modul 9</span><span class="go">Belum ada link</span></div><div class="mod pdf todo"><span>📄 Nota Modul 9 (PDF)</span><span class="go">Belum ada link</span></div></div></details>
-<details class="m"><summary>🔟 Modul 10: Rutin 15 Minit Sehari dengan AI</summary><div class="vids"><div class="mod todo"><span>▶ Video Modul 10</span><span class="go">Belum ada link</span></div><div class="mod pdf todo"><span>📄 Nota Modul 10 (PDF)</span><span class="go">Belum ada link</span></div></div></details>
+<p>Tekan setiap modul untuk buka video dan nota. Ikut turutan dari Modul 1. Habis satu modul, tandakan <b>"Saya dah habis modul ini"</b>.</p>
+<details class="lesson" data-n="1" open>
+<summary><span class="num">1</span><span class="tt">Modul 1: Kenal AI, dan Daftar dari Kosong</span><span class="chk" aria-hidden="true"></span></summary>
+<div class="lbody"><div class="vid soon"><img src="img/modul1.webp" alt="" loading="lazy"><span>Video akan datang</span></div><div class="mod pdf todo"><span>📄 Nota Modul 1 (PDF)</span><span class="go">Belum ada link</span></div>
+<label class="done"><input type="checkbox" data-done="1"> Saya dah habis modul ini</label></div>
+</details>
+<details class="lesson" data-n="2">
+<summary><span class="num">2</span><span class="tt">Modul 2: Cara Beri Arahan kepada AI</span><span class="chk" aria-hidden="true"></span></summary>
+<div class="lbody"><div class="vid soon"><img src="img/modul2.webp" alt="" loading="lazy"><span>Video akan datang</span></div><div class="mod pdf todo"><span>📄 Nota Modul 2 (PDF)</span><span class="go">Belum ada link</span></div>
+<label class="done"><input type="checkbox" data-done="2"> Saya dah habis modul ini</label></div>
+</details>
+<details class="lesson" data-n="3">
+<summary><span class="num">3</span><span class="tt">Modul 3: Setup Pembantu Anda, Sekali Sahaja</span><span class="chk" aria-hidden="true"></span></summary>
+<div class="lbody"><div class="vid soon"><img src="img/modul3.webp" alt="" loading="lazy"><span>Video akan datang</span></div><div class="mod pdf todo"><span>📄 Nota Modul 3 (PDF)</span><span class="go">Belum ada link</span></div>
+<label class="done"><input type="checkbox" data-done="3"> Saya dah habis modul ini</label></div>
+</details>
+<details class="lesson" data-n="4">
+<summary><span class="num">4</span><span class="tt">Modul 4: Tulis Surat dan E-mel dalam Beberapa Saat</span><span class="chk" aria-hidden="true"></span></summary>
+<div class="lbody"><div class="vid soon"><img src="img/modul4.webp" alt="" loading="lazy"><span>Video akan datang</span></div><div class="mod pdf todo"><span>📄 Nota Modul 4 (PDF)</span><span class="go">Belum ada link</span></div>
+<label class="done"><input type="checkbox" data-done="4"> Saya dah habis modul ini</label></div>
+</details>
+<details class="lesson" data-n="5">
+<summary><span class="num">5</span><span class="tt">Modul 5: Urus Duit Rumah dengan Bantuan AI</span><span class="chk" aria-hidden="true"></span></summary>
+<div class="lbody"><div class="vid soon"><img src="img/modul5.webp" alt="" loading="lazy"><span>Video akan datang</span></div><div class="mod pdf todo"><span>📄 Nota Modul 5 (PDF)</span><span class="go">Belum ada link</span></div>
+<label class="done"><input type="checkbox" data-done="5"> Saya dah habis modul ini</label></div>
+</details>
+<details class="lesson" data-n="6">
+<summary><span class="num">6</span><span class="tt">Modul 6: Dapur Jadi Lebih Mudah dengan AI</span><span class="chk" aria-hidden="true"></span></summary>
+<div class="lbody"><div class="vid soon"><img src="img/modul6.webp" alt="" loading="lazy"><span>Video akan datang</span></div><div class="mod pdf todo"><span>📄 Nota Modul 6 (PDF)</span><span class="go">Belum ada link</span></div>
+<label class="done"><input type="checkbox" data-done="6"> Saya dah habis modul ini</label></div>
+</details>
+<details class="lesson" data-n="7">
+<summary><span class="num">7</span><span class="tt">Modul 7: AI untuk Urusan Keluarga dan Anak</span><span class="chk" aria-hidden="true"></span></summary>
+<div class="lbody"><div class="vid soon"><img src="img/modul7.webp" alt="" loading="lazy"><span>Video akan datang</span></div><div class="mod pdf todo"><span>📄 Nota Modul 7 (PDF)</span><span class="go">Belum ada link</span></div>
+<label class="done"><input type="checkbox" data-done="7"> Saya dah habis modul ini</label></div>
+</details>
+<details class="lesson" data-n="8">
+<summary><span class="num">8</span><span class="tt">Modul 8: Guna AI untuk WhatsApp</span><span class="chk" aria-hidden="true"></span></summary>
+<div class="lbody"><div class="vid soon"><img src="img/modul8.webp" alt="" loading="lazy"><span>Video akan datang</span></div><div class="mod pdf todo"><span>📄 Nota Modul 8 (PDF)</span><span class="go">Belum ada link</span></div>
+<label class="done"><input type="checkbox" data-done="8"> Saya dah habis modul ini</label></div>
+</details>
+<details class="lesson" data-n="9">
+<summary><span class="num">9</span><span class="tt">Modul 9: Baca dan Semak dengan Bantuan AI</span><span class="chk" aria-hidden="true"></span></summary>
+<div class="lbody"><div class="vid soon"><img src="img/modul9.webp" alt="" loading="lazy"><span>Video akan datang</span></div><div class="mod pdf todo"><span>📄 Nota Modul 9 (PDF)</span><span class="go">Belum ada link</span></div>
+<label class="done"><input type="checkbox" data-done="9"> Saya dah habis modul ini</label></div>
+</details>
+<details class="lesson" data-n="10">
+<summary><span class="num">10</span><span class="tt">Modul 10: Rutin 15 Minit Sehari dengan AI</span><span class="chk" aria-hidden="true"></span></summary>
+<div class="lbody"><div class="vid soon"><img src="img/modul10.webp" alt="" loading="lazy"><span>Video akan datang</span></div><div class="mod pdf todo"><span>📄 Nota Modul 10 (PDF)</span><span class="go">Belum ada link</span></div>
+<label class="done"><input type="checkbox" data-done="10"> Saya dah habis modul ini</label></div>
+</details>
 </section>
 
 <section class="card bonus">
@@ -112,6 +174,8 @@ if(navigator.clipboard){navigator.clipboard.writeText(link).then(done,function()
 
 <section class="card bonus">
 <h2>🎓 Sijil Penyertaan Digital Anda</h2>
+<div class="locked" id="sj-lock">🔒 Sijil anda dibuka selepas <b>semua 10 modul</b> ditanda selesai. Tinggal <b id="sj-left">10</b> modul lagi.</div>
+<div id="sj-wrap" hidden>
 <div id="sj-ok" hidden>
 <p>Tahniah! Sijil anda sudah sedia. Tekan butang di bawah untuk muat turun dalam bentuk PDF.</p>
 <a class="dl" id="sj-dl" href="#" rel="noopener">📄 Muat Turun Sijil (PDF)</a>
@@ -121,6 +185,7 @@ if(navigator.clipboard){navigator.clipboard.writeText(link).then(done,function()
 <p class="note">📌 Simpan (bookmark) halaman ini dulu sebelum tekan butang WhatsApp.</p>
 <p>Butang muat turun sijil hanya muncul pada telefon atau komputer yang anda guna semasa membuat bayaran, atau bila anda buka link dari emel pembelian. Jika anda buka dari peranti lain, tekan butang di bawah dan kami akan hantar sijil anda.</p>
 <a class="dl wa" href="https://wa.me/60103115982?text=Saya%20dah%20bayar%20kursus%20Jadikan%20AI%20Pembantu%20Peribadi%20%2B%20Sijil.%0ALink%20akses%20kursus%20saya%3A%20https%3A%2F%2Fakademicoe.info%2Fkursus-ai-pembantu-peribadi%2Fakses-sijil-df3a101a.html%0ANama%20penuh%20untuk%20sijil%3A%20" target="_blank" rel="noopener">💬 Hantar Nama Untuk Sijil</a>
+</div>
 </div>
 </section>
 <script>
@@ -147,6 +212,31 @@ if(navigator.clipboard){navigator.clipboard.writeText(link).then(done,function()
 <div class="small">Jadikan AI Pembantu Peribadi Untuk Urusan Harian</div>
 </div>
 
+<script>
+(function(){
+  var KEY='aipembantu_done',done={};
+  try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+  var boxes=document.querySelectorAll('input[data-done]');
+  function count(){var n=0;for(var i=1;i<=10;i++)if(done[i])n++;return n;}
+  function render(){
+    boxes.forEach(function(b){var n=b.getAttribute('data-done');b.checked=!!done[n];b.closest('details').classList.toggle('is-done',!!done[n]);});
+    var n=count();
+    document.getElementById('bar').style.width=(n*10)+'%';
+    document.getElementById('ptext').textContent=n===10?'🎉 Tahniah! Semua 10 modul selesai':n+' daripada 10 modul selesai';
+    var l=document.getElementById('sj-lock'),c=document.getElementById('sj-left');
+    if(l){l.hidden=n>=10;if(c)c.textContent=10-n;}
+    var w=document.getElementById('sj-wrap');if(w)w.hidden=n<10;
+  }
+  boxes.forEach(function(b){b.addEventListener('change',function(){
+    done[b.getAttribute('data-done')]=b.checked;
+    try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}
+    render();
+    if(b.checked){var d=b.closest('details'),nx=d.nextElementSibling;
+      if(nx&&nx.tagName==='DETAILS'){d.open=false;nx.open=true;nx.scrollIntoView({behavior:'smooth',block:'start'});}}
+  });});
+  render();
+})();
+</script>
 </main>
 </body>
 </html>
