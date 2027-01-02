@@ -1,7 +1,7 @@
 /* ===== Meta Pixel: Jadikan AI Pembantu Peribadi Untuk Urusan Harian =====
    KONFIGURASI: Pixel ID (Dataset ID) dari Meta Events Manager. Bukan rahsia.
    Kosongkan nilai ini untuk mematikan Pixel sepenuhnya. */
-window.META_PIXEL_ID = ''; /* Dataset kursus ini BELUM dicipta. Isi ID di sini (dan lib/aipembantu.js) bila ada. */
+window.META_PIXEL_ID = '1866115817926431'; /* Dataset: Jadikan AI Pembantu Peribadi */
 
 /* KONFIGURASI: alamat server checkout (Cloudflare Pages Function).
    Kosongkan untuk guna payment link CHIP terus (jualan tidak direkod sebagai Purchase). */
