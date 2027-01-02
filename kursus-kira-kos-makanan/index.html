@@ -43,6 +43,8 @@ h2{font-size:clamp(26px,4vw,36px)}
 .mod b{font-size:19px}
 .tag{font-weight:800;color:var(--m2);font-size:15px}
 .vid{width:100%;max-width:360px;aspect-ratio:9/16;height:auto;display:block;margin:0 auto;border-radius:20px;background:#0F2A1F;box-shadow:0 14px 34px rgba(15,42,31,.25)}
+.azam{display:flex;gap:32px;align-items:center}.azam-foto{display:block;width:240px;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:22px;border:4px solid var(--g);box-shadow:0 14px 34px rgba(15,42,31,.2)}
+@media (max-width:700px){.azam{flex-direction:column;align-items:flex-start;gap:20px}.azam-foto{width:200px;margin:0 auto}}
 .uniq{background:var(--soft);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:6px;border-left:6px solid var(--g)}
 .uniq b{font-size:20px;color:var(--m)}
 .item{display:flex;gap:14px;align-items:flex-start}
@@ -150,11 +152,14 @@ details p{margin:10px 0 0}
 </section>
 
 <section style="background:var(--soft)">
-<div class="narrow" style="display:flex;flex-direction:column;gap:14px">
+<div class="narrow azam">
+<picture><source srcset="img/azam.webp" type="image/webp"><img src="img/azam.jpg" alt="Azam" width="560" height="700" loading="lazy" class="azam-foto"></picture>
+<div style="display:flex;flex-direction:column;gap:14px;flex:1;min-width:0">
 <h2>Hai, saya Azam.</h2>
 <p style="margin:0;font-size:19px">Saya terlibat dalam bisnes online dan offline sejak 2011. Sepanjang tempoh tu, saya jumpa ramai peniaga makanan yang rajin luar biasa. Bangun awal, masak, bungkus, hantar. Tapi bila ditanya untung sebenar satu bungkus berapa, ramai yang terdiam.</p>
 <p style="margin:0;font-size:19px">Bukan sebab mereka tak pandai. Sebab tak ada siapa pernah tunjuk cara kira yang betul, dengan bahasa yang mudah.</p>
 <p style="margin:0;font-size:19px;font-weight:700;color:var(--m)">Kursus ni saya bina supaya anda tak perlu belajar dengan cara rugi dulu.</p>
+</div>
 </div>
 </section>
 
